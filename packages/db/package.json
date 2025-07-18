@@ -1,0 +1,62 @@
+{
+  "name": "@vero/db",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./sqlite": {
+      "import": "./dist/sqlite/index.js",
+      "types": "./dist/sqlite/index.d.ts"
+    },
+    "./graph": {
+      "import": "./dist/graph/index.js",
+      "types": "./dist/graph/index.d.ts"
+    },
+    "./search": {
+      "import": "./dist/search/index.js",
+      "types": "./dist/search/index.d.ts"
+    },
+    "./cache": {
+      "import": "./dist/cache/index.js",
+      "types": "./dist/cache/index.d.ts"
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "clean": "rm -rf dist",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src --ext .ts",
+    "lint:fix": "eslint src --ext .ts --fix",
+    "db:setup": "tsx src/sqlite/migrations/001_initial_schema.ts",
+    "db:seed": "tsx src/sqlite/seeds/dev-seed.ts"
+  },
+  "dependencies": {
+    "better-sqlite3": "^9.4.0",
+    "graphology": "^0.25.4",
+    "graphology-shortest-path": "^2.0.2",
+    "graphology-metrics": "^2.1.0",
+    "graphology-communities-louvain": "^2.0.1",
+    "graphology-simple-path": "^0.1.0",
+    "graphology-types": "^0.24.7",
+    "minisearch": "^6.3.0",
+    "lru-cache": "^10.2.0",
+    "zod": "^3.22.4",
+    "uuid": "^9.0.0"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.8",
+    "@types/uuid": "^9.0.7",
+    "typescript": "^5.3.3",
+    "tsx": "^4.7.0"
+  },
+  "peerDependencies": {
+    "@vero/core": "workspace:*"
+  }
+}
