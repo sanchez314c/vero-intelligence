@@ -1,0 +1,65 @@
+{
+  "name": "vero",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Adversarial Truth Discovery Platform",
+  "author": "J. Michaels",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sanchez314c/vero-intelligence"
+  },
+  "homepage": "https://github.com/sanchez314c/vero-intelligence#readme",
+  "bugs": {
+    "url": "https://github.com/sanchez314c/vero-intelligence/issues"
+  },
+  "packageManager": "pnpm@8.15.0",
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=8.0.0"
+  },
+  "scripts": {
+    "dev": "turbo dev --concurrency 20",
+    "dev:web": "turbo dev --filter=@vero/web",
+    "dev:api": "turbo dev --filter=@vero/api",
+    "dev:desktop": "electron --no-sandbox apps/desktop/dist/main.js",
+    "build": "turbo build",
+    "build:desktop": "tsc -p apps/desktop/tsconfig.json",
+    "start": "turbo start",
+    "test": "turbo test",
+    "test:watch": "turbo test:watch",
+    "lint": "turbo lint",
+    "lint:fix": "turbo lint:fix",
+    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md}\"",
+    "typecheck": "turbo typecheck",
+    "clean": "turbo clean && rm -rf node_modules",
+    "db:setup": "turbo db:setup",
+    "db:migrate": "turbo db:migrate",
+    "db:seed": "turbo db:seed",
+    "db:reset": "turbo db:reset",
+    "setup": "./infrastructure/scripts/setup-local.sh",
+    "prepare": "husky install"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "eslint": "^8.56.0",
+    "husky": "^8.0.3",
+    "lint-staged": "^15.2.0",
+    "prettier": "^3.2.0",
+    "tsx": "^4.7.0",
+    "turbo": "^1.12.0",
+    "typescript": "^5.3.3"
+  },
+  "lint-staged": {
+    "*.{ts,tsx,js,jsx}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{json,md,yml,yaml}": [
+      "prettier --write"
+    ]
+  },
+  "dependencies": {
+    "electron": "^28.1.3"
+  }
+}

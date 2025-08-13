@@ -1,0 +1,37 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022"],
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "esModuleInterop": true,
+    "strict": false,
+    "strictNullChecks": false,
+    "noImplicitAny": false,
+    "noUnusedLocals": false,
+    "noUnusedParameters": false,
+    "noFallthroughCasesInSwitch": false,
+    "forceConsistentCasingInFileNames": true,
+    "skipLibCheck": true,
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true,
+    "resolveJsonModule": true,
+    "isolatedModules": false,
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+    "noEmitOnError": false,
+    "baseUrl": ".",
+    "paths": {
+      "@vero/core": ["packages/core/src"],
+      "@vero/core/*": ["packages/core/src/*"],
+      "@vero/db": ["packages/db/src"],
+      "@vero/db/*": ["packages/db/src/*"],
+      "@vero/ui": ["packages/ui/src"],
+      "@vero/ui/*": ["packages/ui/src/*"],
+      "@vero/config": ["packages/config/src"],
+      "@vero/config/*": ["packages/config/src/*"]
+    }
+  },
+  "exclude": ["node_modules", "dist", "coverage", ".turbo"]
+}
