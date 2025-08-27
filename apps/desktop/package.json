@@ -1,0 +1,21 @@
+{
+  "name": "@vero/desktop",
+  "version": "0.0.1",
+  "description": "VERO Desktop Application",
+  "main": "dist/main.js",
+  "private": true,
+  "author": "J. Michaels",
+  "license": "MIT",
+  "scripts": {
+    "dev": "electron --no-sandbox dist/main.js",
+    "build": "tsc",
+    "start": "electron --no-sandbox dist/main.js"
+  },
+  "dependencies": {
+    "electron": "^28.1.3"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "typescript": "^5.3.3"
+  }
+}
