@@ -1,0 +1,68 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Build outputs
+dist/
+dist-ssr/
+*.local
+build/
+.next/
+out/
+
+# Environment
+.env
+.env*.local
+.env.local
+
+# OS junk
+.DS_Store
+._*
+Thumbs.db
+Desktop.ini
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Testing
+coverage/
+.nyc_output
+
+# Cache
+.cache/
+.turbo/
+
+# Backups and legacy
+archive/
+legacy/
+
+# Editor
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swo
+*.swp
+*~
+
+# Temporary
+*.tmp
+*.bak
+*.old
+
+# Electron build artifacts
+*.AppImage
+*.deb
+*.snap
+*.exe
+*.dmg
+*.pkg
+release/
+release-builds/
+
+# Backup files
+*.backup.*
