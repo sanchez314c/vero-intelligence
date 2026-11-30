@@ -1,6 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  devIndicators: false,
   transpilePackages: ["@vero/ui", "@vero/core"],
 
   // Ignore ESLint errors during build (TODO: fix lint errors in cleanup phase)
@@ -18,12 +19,15 @@ const nextConfig = {
     optimizePackageImports: ["@vero/ui", "framer-motion", "d3", "date-fns"],
   },
 
+  // Turbopack config (Next.js 16+ default bundler)
+  turbopack: {},
+
   // Environment variables exposed to the browser
   env: {
     NEXT_PUBLIC_API_URL:
-      process.env.NEXT_PUBLIC_API_URL || "http://localhost:51000",
+      process.env.NEXT_PUBLIC_API_URL || "http://localhost:47231",
     NEXT_PUBLIC_WS_URL:
-      process.env.NEXT_PUBLIC_WS_URL || "ws://localhost:51000",
+      process.env.NEXT_PUBLIC_WS_URL || "ws://localhost:47231",
   },
 
   // Image optimization domains
