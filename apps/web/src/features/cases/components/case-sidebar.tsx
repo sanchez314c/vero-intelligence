@@ -96,7 +96,7 @@ export function CaseSidebar({ caseData, className }: CaseSidebarProps) {
   return (
     <aside
       className={cn(
-        "flex w-56 flex-col border-r border-slate-700 bg-slate-900",
+        "flex w-56 flex-col border-r border-border bg-background",
         className,
       )}
     >
@@ -108,32 +108,32 @@ export function CaseSidebar({ caseData, className }: CaseSidebarProps) {
       </nav>
 
       {/* Bottom navigation */}
-      <nav className="space-y-1 border-t border-slate-700 p-3">
+      <nav className="space-y-1 border-t border-border p-3">
         {bottomNavItems.map((item) => (
           <NavLink key={item.href} item={item} isActive={isActive(item.href)} />
         ))}
       </nav>
 
       {/* Stats panel */}
-      <div className="border-t border-slate-700 p-4">
-        <h4 className="mb-3 text-xs font-semibold uppercase text-slate-500">
+      <div className="border-t border-border p-4">
+        <h4 className="mb-3 text-xs font-semibold uppercase text-text-muted">
           Case Stats
         </h4>
         <div className="space-y-2 text-sm">
           <div className="flex items-center justify-between">
-            <span className="text-slate-400">Evidence</span>
-            <span className="font-medium text-slate-200">
+            <span className="text-text-muted">Evidence</span>
+            <span className="font-medium text-text-primary">
               {caseData.evidenceCount || 0}
             </span>
           </div>
           <div className="flex items-center justify-between">
-            <span className="text-slate-400">Hypotheses</span>
-            <span className="font-medium text-slate-200">
+            <span className="text-text-muted">Hypotheses</span>
+            <span className="font-medium text-text-primary">
               {caseData.hypothesisCount || 0}
             </span>
           </div>
           <div className="flex items-center justify-between">
-            <span className="text-slate-400">Active</span>
+            <span className="text-text-muted">Active</span>
             <span className="font-medium text-emerald-400">
               {caseData.activeHypothesisCount || 0}
             </span>
@@ -160,7 +160,7 @@ function NavLink({ item, isActive }: NavLinkProps) {
         "transition-colors",
         isActive
           ? "bg-emerald-900/50 text-emerald-400"
-          : "text-slate-400 hover:bg-slate-800 hover:text-slate-200",
+          : "text-text-muted hover:bg-surface hover:text-text-primary",
       )}
     >
       {isActive && (
@@ -176,7 +176,7 @@ function NavLink({ item, isActive }: NavLinkProps) {
           "flex-shrink-0",
           isActive
             ? "text-emerald-400"
-            : "text-slate-500 group-hover:text-slate-400",
+            : "text-text-muted group-hover:text-text-muted",
         )}
       />
       <span className="flex-1">{item.label}</span>
@@ -186,7 +186,7 @@ function NavLink({ item, isActive }: NavLinkProps) {
             "flex h-5 min-w-[20px] items-center justify-center rounded-full px-1.5 text-xs",
             isActive
               ? "bg-emerald-800 text-emerald-300"
-              : "bg-slate-700 text-slate-400",
+              : "bg-surface-hover text-text-muted",
           )}
         >
           {item.badge}
@@ -199,36 +199,36 @@ function NavLink({ item, isActive }: NavLinkProps) {
 // Loading skeleton
 export function CaseSidebarSkeleton() {
   return (
-    <aside className="flex w-56 flex-col border-r border-slate-700 bg-slate-900">
+    <aside className="flex w-56 flex-col border-r border-border bg-background">
       <nav className="flex-1 space-y-1 p-3">
         {Array.from({ length: 6 }).map((_, i) => (
           <div
             key={i}
             className="flex animate-pulse items-center gap-3 rounded-lg px-3 py-2"
           >
-            <div className="h-5 w-5 rounded bg-slate-700" />
-            <div className="h-4 flex-1 rounded bg-slate-700" />
+            <div className="h-5 w-5 rounded bg-surface-hover" />
+            <div className="h-4 flex-1 rounded bg-surface-hover" />
           </div>
         ))}
       </nav>
-      <nav className="space-y-1 border-t border-slate-700 p-3">
+      <nav className="space-y-1 border-t border-border p-3">
         {Array.from({ length: 2 }).map((_, i) => (
           <div
             key={i}
             className="flex animate-pulse items-center gap-3 rounded-lg px-3 py-2"
           >
-            <div className="h-5 w-5 rounded bg-slate-700" />
-            <div className="h-4 flex-1 rounded bg-slate-700" />
+            <div className="h-5 w-5 rounded bg-surface-hover" />
+            <div className="h-4 flex-1 rounded bg-surface-hover" />
           </div>
         ))}
       </nav>
-      <div className="border-t border-slate-700 p-4">
-        <div className="mb-3 h-3 w-20 rounded bg-slate-700" />
+      <div className="border-t border-border p-4">
+        <div className="mb-3 h-3 w-20 rounded bg-surface-hover" />
         <div className="space-y-2">
           {Array.from({ length: 3 }).map((_, i) => (
             <div key={i} className="flex justify-between">
-              <div className="h-4 w-16 rounded bg-slate-700" />
-              <div className="h-4 w-8 rounded bg-slate-700" />
+              <div className="h-4 w-16 rounded bg-surface-hover" />
+              <div className="h-4 w-8 rounded bg-surface-hover" />
             </div>
           ))}
         </div>

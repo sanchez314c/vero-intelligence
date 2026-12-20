@@ -57,15 +57,15 @@ export default function CaseEvidencePage() {
             <div className="animate-pulse">
               <div className="mb-4 flex items-center justify-between">
                 <div className="flex items-center gap-4">
-                  <div className="h-7 w-24 rounded bg-slate-700" />
-                  <div className="h-6 w-16 rounded-full bg-slate-700" />
+                  <div className="h-7 w-24 rounded bg-surface-hover" />
+                  <div className="h-6 w-16 rounded-full bg-surface-hover" />
                 </div>
-                <div className="h-10 w-32 rounded-lg bg-slate-700" />
+                <div className="h-10 w-32 rounded-lg bg-surface-hover" />
               </div>
-              <div className="mb-4 h-12 rounded-lg bg-slate-700" />
+              <div className="mb-4 h-12 rounded-lg bg-surface-hover" />
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {Array.from({ length: 6 }).map((_, i) => (
-                  <div key={i} className="h-48 rounded-lg bg-slate-800" />
+                  <div key={i} className="h-48 rounded-lg bg-surface" />
                 ))}
               </div>
             </div>
@@ -83,13 +83,13 @@ export default function CaseEvidencePage() {
           <h2 className="text-xl font-semibold text-red-400">
             Failed to load case
           </h2>
-          <p className="mt-2 text-slate-400">
+          <p className="mt-2 text-text-muted">
             {error?.message ||
               "Case not found or you do not have permission to view it."}
           </p>
           <button
             onClick={() => refetch()}
-            className="mt-4 rounded-lg bg-slate-700 px-4 py-2 text-sm font-medium text-slate-200 hover:bg-slate-600"
+            className="mt-4 rounded-lg bg-surface-hover px-4 py-2 text-sm font-medium text-text-secondary hover:bg-surface-secondary"
           >
             Retry
           </button>

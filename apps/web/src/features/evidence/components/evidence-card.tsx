@@ -61,9 +61,9 @@ const typeColors: Record<
     border: "border-green-700",
   },
   TEXT: {
-    bg: "bg-slate-900/30",
-    text: "text-slate-400",
-    border: "border-slate-700",
+    bg: "bg-surface-secondary",
+    text: "text-text-muted",
+    border: "border-border",
   },
   LINK: {
     bg: "bg-cyan-900/30",
@@ -77,8 +77,8 @@ const reliabilityColors: Record<
   { bg: string; text: string; label: string }
 > = {
   UNVERIFIED: {
-    bg: "bg-slate-700",
-    text: "text-slate-400",
+    bg: "bg-surface-hover",
+    text: "text-text-muted",
     label: "Unverified",
   },
   LOW: { bg: "bg-red-900/50", text: "text-red-400", label: "Low" },
@@ -109,11 +109,11 @@ export function EvidenceCard({
       transition={{ duration: 0.2 }}
       onClick={onClick}
       className={cn(
-        "cursor-pointer rounded-lg border bg-slate-800 p-4",
+        "cursor-pointer rounded-lg border bg-surface p-4",
         "transition-all duration-200",
         isSelected
           ? "border-emerald-500 ring-1 ring-emerald-500"
-          : "border-slate-700 hover:border-slate-600",
+          : "border-border hover:border-border-hover",
         className,
       )}
     >
@@ -129,11 +129,11 @@ export function EvidenceCard({
           <TypeIcon size={20} className={typeColor.text} />
         </div>
         <div className="min-w-0 flex-1">
-          <h4 className="truncate font-medium text-slate-100">
+          <h4 className="truncate font-medium text-text-primary">
             {evidence.title}
           </h4>
           {evidence.description && (
-            <p className="mt-0.5 line-clamp-2 text-sm text-slate-400">
+            <p className="mt-0.5 line-clamp-2 text-sm text-text-muted">
               {evidence.description}
             </p>
           )}
@@ -141,7 +141,7 @@ export function EvidenceCard({
       </div>
 
       {/* Metadata */}
-      <div className="mt-4 flex flex-wrap items-center gap-3 text-xs text-slate-500">
+      <div className="mt-4 flex flex-wrap items-center gap-3 text-xs text-text-muted">
         <span
           className={cn(
             "inline-flex items-center gap-1 rounded-full px-2 py-0.5",
@@ -154,7 +154,7 @@ export function EvidenceCard({
         </span>
 
         {evidence.fileSize && (
-          <span className="text-slate-400">
+          <span className="text-text-muted">
             {formatFileSize(evidence.fileSize)}
           </span>
         )}
@@ -171,13 +171,13 @@ export function EvidenceCard({
           {evidence.tags.slice(0, 4).map((tag) => (
             <span
               key={tag}
-              className="rounded-full bg-slate-700/50 px-2 py-0.5 text-xs text-slate-400"
+              className="rounded-full bg-surface-hover/50 px-2 py-0.5 text-xs text-text-muted"
             >
               {tag}
             </span>
           ))}
           {evidence.tags.length > 4 && (
-            <span className="rounded-full bg-slate-700/50 px-2 py-0.5 text-xs text-slate-500">
+            <span className="rounded-full bg-surface-hover/50 px-2 py-0.5 text-xs text-text-muted">
               +{evidence.tags.length - 4}
             </span>
           )}
@@ -186,7 +186,7 @@ export function EvidenceCard({
 
       {/* Source */}
       {evidence.source?.name && (
-        <div className="mt-3 flex items-center gap-1.5 text-xs text-slate-500">
+        <div className="mt-3 flex items-center gap-1.5 text-xs text-text-muted">
           <User size={12} />
           <span className="truncate">Source: {evidence.source.name}</span>
         </div>
@@ -198,18 +198,18 @@ export function EvidenceCard({
 // Loading skeleton
 export function EvidenceCardSkeleton() {
   return (
-    <div className="animate-pulse rounded-lg border border-slate-700 bg-slate-800 p-4">
+    <div className="animate-pulse rounded-lg border border-border bg-surface p-4">
       <div className="flex items-start gap-3">
-        <div className="h-10 w-10 rounded-lg bg-slate-700" />
+        <div className="h-10 w-10 rounded-lg bg-surface-hover" />
         <div className="flex-1">
-          <div className="h-5 w-3/4 rounded bg-slate-700" />
-          <div className="mt-1.5 h-4 w-full rounded bg-slate-700" />
+          <div className="h-5 w-3/4 rounded bg-surface-hover" />
+          <div className="mt-1.5 h-4 w-full rounded bg-surface-hover" />
         </div>
       </div>
       <div className="mt-4 flex items-center gap-3">
-        <div className="h-5 w-20 rounded-full bg-slate-700" />
-        <div className="h-4 w-16 rounded bg-slate-700" />
-        <div className="h-4 w-24 rounded bg-slate-700" />
+        <div className="h-5 w-20 rounded-full bg-surface-hover" />
+        <div className="h-4 w-16 rounded bg-surface-hover" />
+        <div className="h-4 w-24 rounded bg-surface-hover" />
       </div>
     </div>
   );

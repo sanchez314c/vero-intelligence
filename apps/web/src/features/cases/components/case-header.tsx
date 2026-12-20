@@ -67,7 +67,7 @@ export function CaseHeader({ caseData, onEdit, className }: CaseHeaderProps) {
   return (
     <header
       className={cn(
-        "border-b border-slate-700 bg-slate-900 px-6 py-4",
+        "border-b border-border bg-background px-6 py-4",
         className,
       )}
     >
@@ -75,7 +75,7 @@ export function CaseHeader({ caseData, onEdit, className }: CaseHeaderProps) {
       <div className="mb-4">
         <Link
           href="/cases"
-          className="inline-flex items-center gap-2 text-sm text-slate-400 transition-colors hover:text-slate-200"
+          className="inline-flex items-center gap-2 text-sm text-text-muted transition-colors hover:text-text-primary"
         >
           <ArrowLeft size={16} />
           Back to Cases
@@ -86,7 +86,7 @@ export function CaseHeader({ caseData, onEdit, className }: CaseHeaderProps) {
         {/* Title and meta */}
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-3">
-            <h1 className="text-2xl font-bold text-slate-100">
+            <h1 className="text-2xl font-bold text-text-primary">
               {caseData.title}
             </h1>
             <CaseStatusBadge status={caseData.status} />
@@ -94,18 +94,18 @@ export function CaseHeader({ caseData, onEdit, className }: CaseHeaderProps) {
           </div>
 
           {caseData.description && (
-            <p className="mt-2 max-w-3xl text-slate-400">
+            <p className="mt-2 max-w-3xl text-text-muted">
               {caseData.description}
             </p>
           )}
 
-          <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-slate-500">
+          <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-text-muted">
             <span>Created {formatDate(caseData.createdAt)}</span>
-            <span className="text-slate-700">|</span>
+            <span className="text-text-muted">|</span>
             <span>Updated {formatRelativeTime(caseData.updatedAt)}</span>
             {caseData.dueDate && (
               <>
-                <span className="text-slate-700">|</span>
+                <span className="text-text-muted">|</span>
                 <span
                   className={cn(
                     new Date(caseData.dueDate) < new Date() && "text-red-400",
@@ -123,7 +123,7 @@ export function CaseHeader({ caseData, onEdit, className }: CaseHeaderProps) {
               {caseData.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="rounded-full bg-slate-800 px-2.5 py-0.5 text-xs text-slate-400"
+                  className="rounded-full bg-surface px-2.5 py-0.5 text-xs text-text-muted"
                 >
                   {tag}
                 </span>
@@ -137,8 +137,8 @@ export function CaseHeader({ caseData, onEdit, className }: CaseHeaderProps) {
           <button
             onClick={onEdit}
             className={cn(
-              "inline-flex items-center gap-2 rounded-lg bg-slate-800 px-4 py-2 text-sm font-medium text-slate-200",
-              "transition-colors hover:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500",
+              "inline-flex items-center gap-2 rounded-lg bg-surface px-4 py-2 text-sm font-medium text-text-secondary",
+              "transition-colors hover:bg-surface-hover focus:outline-none focus:ring-2 focus:ring-primary",
             )}
           >
             <Edit2 size={16} />
@@ -160,11 +160,11 @@ export function CaseHeader({ caseData, onEdit, className }: CaseHeaderProps) {
             <button
               onClick={() => setShowMenu(!showMenu)}
               className={cn(
-                "rounded-lg bg-slate-800 p-2",
-                "transition-colors hover:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500",
+                "rounded-lg bg-surface p-2",
+                "transition-colors hover:bg-surface-hover focus:outline-none focus:ring-2 focus:ring-primary",
               )}
             >
-              <MoreVertical size={20} className="text-slate-400" />
+              <MoreVertical size={20} className="text-text-muted" />
             </button>
 
             {showMenu && (
@@ -176,7 +176,7 @@ export function CaseHeader({ caseData, onEdit, className }: CaseHeaderProps) {
                 <motion.div
                   initial={{ opacity: 0, scale: 0.95 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  className="absolute right-0 top-full z-50 mt-2 w-48 rounded-lg border border-slate-700 bg-slate-800 py-1 shadow-xl"
+                  className="absolute right-0 top-full z-50 mt-2 w-48 rounded-lg border border-border bg-surface py-1 shadow-xl"
                 >
                   {availableActions.map((action) => (
                     <button
@@ -184,8 +184,8 @@ export function CaseHeader({ caseData, onEdit, className }: CaseHeaderProps) {
                       onClick={() => handleStatusChange(action.status)}
                       disabled={isUpdating}
                       className={cn(
-                        "flex w-full items-center gap-2 px-4 py-2 text-sm text-slate-300",
-                        "transition-colors hover:bg-slate-700",
+                        "flex w-full items-center gap-2 px-4 py-2 text-sm text-text-secondary",
+                        "transition-colors hover:bg-surface-hover",
                         isUpdating && "opacity-50",
                       )}
                     >
@@ -193,13 +193,13 @@ export function CaseHeader({ caseData, onEdit, className }: CaseHeaderProps) {
                       {action.label} Case
                     </button>
                   ))}
-                  <div className="my-1 border-t border-slate-700" />
+                  <div className="my-1 border-t border-border" />
                   <button
                     onClick={() => {
                       setShowMenu(false);
                       setShowDeleteConfirm(true);
                     }}
-                    className="flex w-full items-center gap-2 px-4 py-2 text-sm text-red-400 transition-colors hover:bg-slate-700"
+                    className="flex w-full items-center gap-2 px-4 py-2 text-sm text-red-400 transition-colors hover:bg-surface-hover"
                   >
                     <Trash2 size={16} />
                     Delete Case
@@ -217,12 +217,12 @@ export function CaseHeader({ caseData, onEdit, className }: CaseHeaderProps) {
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="w-full max-w-md rounded-lg border border-slate-700 bg-slate-800 p-6"
+            className="w-full max-w-md rounded-lg border border-border bg-surface p-6"
           >
-            <h3 className="text-lg font-semibold text-slate-100">
+            <h3 className="text-lg font-semibold text-text-primary">
               Delete Case
             </h3>
-            <p className="mt-2 text-sm text-slate-400">
+            <p className="mt-2 text-sm text-text-muted">
               Are you sure you want to delete "{caseData.title}"? This action
               cannot be undone and will permanently remove all associated
               evidence and hypotheses.
@@ -230,7 +230,7 @@ export function CaseHeader({ caseData, onEdit, className }: CaseHeaderProps) {
             <div className="mt-6 flex justify-end gap-3">
               <button
                 onClick={() => setShowDeleteConfirm(false)}
-                className="rounded-lg bg-slate-700 px-4 py-2 text-sm font-medium text-slate-200 hover:bg-slate-600"
+                className="rounded-lg bg-surface-hover px-4 py-2 text-sm font-medium text-text-secondary hover:bg-surface-secondary"
               >
                 Cancel
               </button>
@@ -252,27 +252,27 @@ export function CaseHeader({ caseData, onEdit, className }: CaseHeaderProps) {
 // Loading skeleton
 export function CaseHeaderSkeleton() {
   return (
-    <header className="animate-pulse border-b border-slate-700 bg-slate-900 px-6 py-4">
+    <header className="animate-pulse border-b border-border bg-background px-6 py-4">
       <div className="mb-4">
-        <div className="h-4 w-24 rounded bg-slate-700" />
+        <div className="h-4 w-24 rounded bg-surface-hover" />
       </div>
       <div className="flex items-start justify-between gap-4">
         <div className="flex-1">
           <div className="flex items-center gap-3">
-            <div className="h-8 w-64 rounded bg-slate-700" />
-            <div className="h-6 w-20 rounded-full bg-slate-700" />
-            <div className="h-6 w-16 rounded-full bg-slate-700" />
+            <div className="h-8 w-64 rounded bg-surface-hover" />
+            <div className="h-6 w-20 rounded-full bg-surface-hover" />
+            <div className="h-6 w-16 rounded-full bg-surface-hover" />
           </div>
-          <div className="mt-2 h-4 w-full max-w-2xl rounded bg-slate-700" />
+          <div className="mt-2 h-4 w-full max-w-2xl rounded bg-surface-hover" />
           <div className="mt-3 flex gap-4">
-            <div className="h-4 w-32 rounded bg-slate-700" />
-            <div className="h-4 w-28 rounded bg-slate-700" />
+            <div className="h-4 w-32 rounded bg-surface-hover" />
+            <div className="h-4 w-28 rounded bg-surface-hover" />
           </div>
         </div>
         <div className="flex gap-2">
-          <div className="h-10 w-20 rounded-lg bg-slate-700" />
-          <div className="h-10 w-24 rounded-lg bg-slate-700" />
-          <div className="h-10 w-10 rounded-lg bg-slate-700" />
+          <div className="h-10 w-20 rounded-lg bg-surface-hover" />
+          <div className="h-10 w-24 rounded-lg bg-surface-hover" />
+          <div className="h-10 w-10 rounded-lg bg-surface-hover" />
         </div>
       </div>
     </header>

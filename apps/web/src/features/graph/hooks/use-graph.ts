@@ -22,7 +22,7 @@ import { transformGraphToD3 } from "../lib/graph-utils";
  * API client configuration
  */
 const api = axios.create({
-  baseURL: process.env.NEXT_PUBLIC_API_URL || "http://localhost:51000",
+  baseURL: process.env.NEXT_PUBLIC_API_URL || "http://localhost:47231",
   headers: {
     "Content-Type": "application/json",
   },

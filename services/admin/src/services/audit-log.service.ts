@@ -4,9 +4,9 @@
  * @module @vero/admin/services
  */
 
-import { Injectable, OnModuleInit, Logger } from "@nestjs/common.js";
-import Database from "better-sqlite3.js";
-import { randomUUID } from "crypto.js";
+import { Injectable, OnModuleInit, Logger } from "@nestjs/common";
+import Database from "better-sqlite3";
+import { randomUUID } from "crypto";
 import {
   type AuditLog,
   type AuditLogRow,
@@ -14,14 +14,14 @@ import {
   AUDIT_LOG_TABLE_SCHEMA,
   AuditAction,
   ResourceType,
-} from "../entities/audit-log.entity.js";
+} from "../entities/audit-log.entity";
 import type {
   AuditQueryDto,
   PaginatedAuditLogResponse,
   AuditExportDto,
   CreateAuditEntryDto,
   AuditStatisticsResponse,
-} from "../dto/audit-query.dto.js";
+} from "../dto/audit-query.dto";
 
 /**
  * Database path configuration

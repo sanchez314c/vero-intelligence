@@ -88,6 +88,45 @@ export const hypothesesApi = {
     apiClient.patch(`/api/v1/cases/${caseId}/hypotheses/${hypothesisId}`, data),
   delete: (caseId: string, hypothesisId: string) =>
     apiClient.delete(`/api/v1/cases/${caseId}/hypotheses/${hypothesisId}`),
+  linkEvidence: (
+    caseId: string,
+    hypothesisId: string,
+    data: { evidenceId: string; relationship?: string },
+  ) =>
+    apiClient.post(
+      `/api/v1/cases/${caseId}/hypotheses/${hypothesisId}/evidence`,
+      data,
+    ),
+  unlinkEvidence: (
+    caseId: string,
+    hypothesisId: string,
+    evidenceId: string,
+  ) =>
+    apiClient.delete(
+      `/api/v1/cases/${caseId}/hypotheses/${hypothesisId}/evidence/${evidenceId}`,
+    ),
+};
+
+export const hypothesisApi = hypothesesApi;
+
+export type HypothesisCreateInput = {
+  statement: string;
+  confidence?: number;
+};
+
+export type HypothesisUpdateInput = Partial<{
+  statement: string;
+  confidence: number;
+  status: string;
+}>;
+
+export type ChallengeStartInput = {
+  hypothesisId: string;
+  caseId: string;
+  mode: "steelman" | "devil" | "socratic" | "assessment";
+  argument?: string;
+  context?: string;
+  evidenceIds: string[];
 };
 
 // Agents API (AI)
@@ -98,15 +137,16 @@ export const agentsApi = {
     caseId?: string;
     priority?: number;
   }) => apiClient.post("/api/v1/agents/tasks", data),
-  getTask: (taskId: string) => apiClient.get(`/api/v1/agents/tasks/${taskId}`),
-  getTaskResult: (taskId: string) =>
-    apiClient.get(`/api/v1/agents/tasks/${taskId}/result`),
   listTasks: (params?: { status?: string; type?: string }) =>
     apiClient.get("/api/v1/agents/tasks", { params }),
+  getTasks: (caseId: string) =>
+    apiClient.get("/api/v1/agents/tasks", { params: { caseId } }),
   cancelTask: (taskId: string) =>
     apiClient.delete(`/api/v1/agents/tasks/${taskId}`),
   getStats: () => apiClient.get("/api/v1/agents/stats"),
 };
+
+export const agentApi = agentsApi;
 
 // Adversarial API (AI reasoning)
 export const adversarialApi = {
@@ -115,9 +155,17 @@ export const adversarialApi = {
     mode: "steelman" | "devil" | "socratic" | "assessment";
     context?: string;
   }) => apiClient.post("/api/v1/adversarial/challenge", data),
+  startChallenge: (input: ChallengeStartInput) =>
+    apiClient.post("/api/v1/adversarial/challenge", input),
   continueDialogue: (sessionId: string, data: { response: string }) =>
     apiClient.post(`/api/v1/adversarial/dialogue/${sessionId}/continue`, data),
+  sendMessage: (sessionId: string, message: string) =>
+    apiClient.post(`/api/v1/adversarial/dialogue/${sessionId}/continue`, {
+      response: message,
+    }),
   assess: (sessionId: string) =>
+    apiClient.post(`/api/v1/adversarial/dialogue/${sessionId}/assess`),
+  endSession: (sessionId: string) =>
     apiClient.post(`/api/v1/adversarial/dialogue/${sessionId}/assess`),
   getSessions: () => apiClient.get("/api/v1/adversarial/sessions"),
   getSession: (sessionId: string) =>
@@ -127,10 +175,6 @@ export const adversarialApi = {
 // Dashboard API
 export const dashboardApi = {
   getStats: () => apiClient.get("/api/v1/dashboard/stats"),
-  getRecentActivity: (limit?: number) =>
-    apiClient.get("/api/v1/dashboard/activity", { params: { limit } }),
-  getRecentCases: (limit?: number) =>
-    apiClient.get("/api/v1/dashboard/cases", { params: { limit } }),
 };
 
 // Health API

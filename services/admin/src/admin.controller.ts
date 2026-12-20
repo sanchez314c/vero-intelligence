@@ -1,4 +1,4 @@
-import { Controller, Get } from "@nestjs/common.js";
+import { Controller, Get } from "@nestjs/common";
 
 @Controller()
 export class AdminController {

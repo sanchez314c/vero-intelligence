@@ -4,7 +4,7 @@
  * @module @vero/admin/dto
  */
 
-import { z } from "zod.js";
+import { z } from "zod";
 
 /**
  * User role enum for validation

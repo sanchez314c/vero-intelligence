@@ -4,12 +4,12 @@
  * @module @vero/admin/dto
  */
 
-import { z } from "zod.js";
+import { z } from "zod";
 import type {
   AuditLog,
   AuditActionType,
   ResourceTypeValue,
-} from "../entities/audit-log.entity.js";
+} from "../entities/audit-log.entity";
 
 /**
  * Audit log query DTO schema for filtering and pagination

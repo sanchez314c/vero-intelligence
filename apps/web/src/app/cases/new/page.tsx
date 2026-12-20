@@ -24,11 +24,11 @@ export default function NewCasePage() {
   return (
     <div className="min-h-screen">
       {/* Header */}
-      <header className="border-b border-slate-700 bg-slate-900 px-6 py-4">
+      <header className="border-b border-border bg-background px-6 py-4">
         <div className="mx-auto max-w-3xl">
           <Link
             href="/cases"
-            className="inline-flex items-center gap-2 text-sm text-slate-400 transition-colors hover:text-slate-200"
+            className="inline-flex items-center gap-2 text-sm text-text-muted transition-colors hover:text-text-primary"
           >
             <ArrowLeft size={16} />
             Back to Cases
@@ -41,7 +41,7 @@ export default function NewCasePage() {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="rounded-xl border border-slate-700 bg-slate-800 p-6"
+          className="rounded-xl border border-border bg-surface p-6"
         >
           {/* Title */}
           <div className="mb-6 flex items-center gap-3">
@@ -49,10 +49,10 @@ export default function NewCasePage() {
               <FolderPlus size={24} />
             </div>
             <div>
-              <h1 className="text-xl font-bold text-slate-100">
+              <h1 className="text-xl font-bold text-text-primary">
                 Create New Case
               </h1>
-              <p className="text-sm text-slate-400">
+              <p className="text-sm text-text-muted">
                 Start a new investigation by providing case details
               </p>
             </div>

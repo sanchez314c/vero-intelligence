@@ -98,7 +98,7 @@ export class SynthesizeWorker extends EventEmitter {
       const toneConfig = SYNTHESIS_TONE_CONFIG[config.tone];
 
       // Build the prompt
-      const systemPrompt = this.buildSystemPromptWithTone(toneConfig);
+      const systemPrompt = this.buildSystemPromptWithTone(toneConfig as typeof SYNTHESIS_TONE_CONFIG["analytical"]);
       const userPrompt = buildSynthesizeUserPrompt(config);
       const context = buildSynthesizeContext();
 

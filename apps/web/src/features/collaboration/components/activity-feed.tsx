@@ -66,8 +66,8 @@ const ACTION_COLORS: Record<ActivityAction, string> = {
   STATUS_CHANGED: "text-vero-400 bg-vero-500/10",
   VERIFIED: "text-green-400 bg-green-500/10",
   LINKED: "text-indigo-400 bg-indigo-500/10",
-  UNLINKED: "text-gray-400 bg-gray-500/10",
-  VIEWED: "text-gray-400 bg-gray-500/10",
+  UNLINKED: "text-text-muted bg-surface-hover",
+  VIEWED: "text-text-muted bg-surface-hover",
 };
 
 export function ActivityFeed({
@@ -156,7 +156,7 @@ export function ActivityFeed({
         {activities.map((activity, index) => {
           const Icon = ACTION_ICONS[activity.action] || Edit2;
           const colorClass =
-            ACTION_COLORS[activity.action] || "text-gray-400 bg-gray-500/10";
+            ACTION_COLORS[activity.action] || "text-text-muted bg-surface-hover";
 
           return (
             <motion.div

@@ -39,42 +39,32 @@ GATEWAY_PORT=47231
 FRONTEND_PORT=51892
 AUTH_PORT=38451
 CASE_PORT=41973
-CASES_PORT=41974
 EVIDENCE_PORT=39284
 HYPOTHESIS_PORT=40562
-HYPOTHESES_PORT=40563
 TIMELINE_PORT=47845
 GRAPH_PORT=38729
 SEARCH_PORT=46192
 COLLABORATION_PORT=42318
 NOTIFICATION_PORT=39475
-NOTIFICATIONS_PORT=39476
 ADMIN_PORT=45682
 ADVERSARIAL_PORT=48921
 AGENTS_PORT=41256
-AUDIT_PORT=43127
-REPORTS_PORT=44851
 
 echo -e "${BLUE}VERO Ports:${NC}"
 echo "   GATEWAY:        $GATEWAY_PORT"
 echo "   FRONTEND:       $FRONTEND_PORT"
 echo "   AUTH:           $AUTH_PORT"
 echo "   CASE:           $CASE_PORT"
-echo "   CASES:          $CASES_PORT"
 echo "   EVIDENCE:       $EVIDENCE_PORT"
 echo "   HYPOTHESIS:     $HYPOTHESIS_PORT"
-echo "   HYPOTHESES:     $HYPOTHESES_PORT"
 echo "   TIMELINE:       $TIMELINE_PORT"
 echo "   GRAPH:          $GRAPH_PORT"
 echo "   SEARCH:         $SEARCH_PORT"
 echo "   COLLABORATION:  $COLLABORATION_PORT"
 echo "   NOTIFICATION:   $NOTIFICATION_PORT"
-echo "   NOTIFICATIONS:  $NOTIFICATIONS_PORT"
 echo "   ADMIN:          $ADMIN_PORT"
 echo "   ADVERSARIAL:    $ADVERSARIAL_PORT"
 echo "   AGENTS:         $AGENTS_PORT"
-echo "   AUDIT:          $AUDIT_PORT"
-echo "   REPORTS:        $REPORTS_PORT"
 echo ""
 
 # Check and clear all ports
@@ -83,21 +73,16 @@ check_and_kill_port $GATEWAY_PORT
 check_and_kill_port $FRONTEND_PORT
 check_and_kill_port $AUTH_PORT
 check_and_kill_port $CASE_PORT
-check_and_kill_port $CASES_PORT
 check_and_kill_port $EVIDENCE_PORT
 check_and_kill_port $HYPOTHESIS_PORT
-check_and_kill_port $HYPOTHESES_PORT
 check_and_kill_port $TIMELINE_PORT
 check_and_kill_port $GRAPH_PORT
 check_and_kill_port $SEARCH_PORT
 check_and_kill_port $COLLABORATION_PORT
 check_and_kill_port $NOTIFICATION_PORT
-check_and_kill_port $NOTIFICATIONS_PORT
 check_and_kill_port $ADMIN_PORT
 check_and_kill_port $ADVERSARIAL_PORT
 check_and_kill_port $AGENTS_PORT
-check_and_kill_port $AUDIT_PORT
-check_and_kill_port $REPORTS_PORT
 echo ""
 
 # Create .env file with hardcoded ports
@@ -116,46 +101,36 @@ PORT=$GATEWAY_PORT
 GATEWAY_URL=http://localhost:$GATEWAY_PORT
 
 # Frontend
-VITE_PORT=$FRONTEND_PORT
-VITE_API_URL=http://localhost:$GATEWAY_PORT
+NEXT_PUBLIC_API_URL=http://localhost:$GATEWAY_PORT
+NEXT_PUBLIC_WS_URL=ws://localhost:$GATEWAY_PORT
 
 # Service Ports
 AUTH_SERVICE_PORT=$AUTH_PORT
 CASE_SERVICE_PORT=$CASE_PORT
-CASES_SERVICE_PORT=$CASES_PORT
 EVIDENCE_SERVICE_PORT=$EVIDENCE_PORT
 HYPOTHESIS_SERVICE_PORT=$HYPOTHESIS_PORT
-HYPOTHESES_SERVICE_PORT=$HYPOTHESES_PORT
 TIMELINE_SERVICE_PORT=$TIMELINE_PORT
 GRAPH_SERVICE_PORT=$GRAPH_PORT
 SEARCH_SERVICE_PORT=$SEARCH_PORT
 COLLABORATION_SERVICE_PORT=$COLLABORATION_PORT
 NOTIFICATION_SERVICE_PORT=$NOTIFICATION_PORT
-NOTIFICATIONS_SERVICE_PORT=$NOTIFICATIONS_PORT
 ADMIN_SERVICE_PORT=$ADMIN_PORT
 ADVERSARIAL_SERVICE_PORT=$ADVERSARIAL_PORT
 AGENTS_SERVICE_PORT=$AGENTS_PORT
-AUDIT_SERVICE_PORT=$AUDIT_PORT
-REPORTS_SERVICE_PORT=$REPORTS_PORT
 
 # Service URLs
 AUTH_SERVICE_URL=http://localhost:$AUTH_PORT
 CASE_SERVICE_URL=http://localhost:$CASE_PORT
-CASES_SERVICE_URL=http://localhost:$CASES_PORT
 EVIDENCE_SERVICE_URL=http://localhost:$EVIDENCE_PORT
 HYPOTHESIS_SERVICE_URL=http://localhost:$HYPOTHESIS_PORT
-HYPOTHESES_SERVICE_URL=http://localhost:$HYPOTHESES_PORT
 TIMELINE_SERVICE_URL=http://localhost:$TIMELINE_PORT
 GRAPH_SERVICE_URL=http://localhost:$GRAPH_PORT
 SEARCH_SERVICE_URL=http://localhost:$SEARCH_PORT
 COLLABORATION_SERVICE_URL=http://localhost:$COLLABORATION_PORT
 NOTIFICATION_SERVICE_URL=http://localhost:$NOTIFICATION_PORT
-NOTIFICATIONS_SERVICE_URL=http://localhost:$NOTIFICATIONS_PORT
 ADMIN_SERVICE_URL=http://localhost:$ADMIN_PORT
 ADVERSARIAL_SERVICE_URL=http://localhost:$ADVERSARIAL_PORT
 AGENTS_SERVICE_URL=http://localhost:$AGENTS_PORT
-AUDIT_SERVICE_URL=http://localhost:$AUDIT_PORT
-REPORTS_SERVICE_URL=http://localhost:$REPORTS_PORT
 
 # Database paths (relative paths - will be resolved to absolute in script)
 CASE_DB_PATH=./data/cases.db
@@ -248,7 +223,7 @@ echo -e "${BLUE}Launching services from source...${NC}"
 echo ""
 
 # All Vero services
-SERVICES="gateway auth case cases evidence hypothesis hypotheses timeline graph search collaboration notification notifications admin adversarial agents audit reports"
+SERVICES="gateway auth case evidence hypothesis timeline graph search collaboration notification admin adversarial agents"
 
 # Launch each service (use ts-node to run directly from source)
 for service in $SERVICES; do

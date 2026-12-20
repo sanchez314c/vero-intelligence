@@ -190,7 +190,7 @@ export class AgentsController implements OnModuleInit {
   async listTasks(@Query() query: unknown): Promise<TaskListResponse> {
     try {
       const params = validateTaskQueryParams(query);
-      return this.orchestratorService.listTasks(params);
+      return this.orchestratorService.listTasks(params) as unknown as TaskListResponse;
     } catch (error) {
       if (error instanceof ZodError) {
         throw new BadRequestException(this.formatZodError(error));

@@ -117,8 +117,8 @@ export function GraphControls({
     <div
       className={clsx(
         "flex flex-col gap-4 p-4",
-        "bg-white dark:bg-slate-800",
-        "border border-slate-200 dark:border-slate-700",
+        "bg-surface",
+        "border border-border",
         "rounded-lg shadow-sm",
         "text-sm",
         className,
@@ -126,7 +126,7 @@ export function GraphControls({
     >
       {/* Zoom Controls */}
       <div className="flex flex-col gap-2">
-        <h4 className="font-semibold text-slate-700 dark:text-slate-300">
+        <h4 className="font-semibold text-text-secondary">
           Zoom
         </h4>
         <div className="flex gap-1">
@@ -134,9 +134,9 @@ export function GraphControls({
             onClick={onZoomIn}
             className={clsx(
               "flex-1 px-3 py-2 rounded",
-              "bg-slate-100 dark:bg-slate-700",
-              "hover:bg-slate-200 dark:hover:bg-slate-600",
-              "text-slate-700 dark:text-slate-300",
+              "bg-surface-hover",
+              "hover:bg-surface-secondary",
+              "text-text-secondary",
               "transition-colors",
             )}
             title="Zoom In"
@@ -147,9 +147,9 @@ export function GraphControls({
             onClick={onZoomOut}
             className={clsx(
               "flex-1 px-3 py-2 rounded",
-              "bg-slate-100 dark:bg-slate-700",
-              "hover:bg-slate-200 dark:hover:bg-slate-600",
-              "text-slate-700 dark:text-slate-300",
+              "bg-surface-hover",
+              "hover:bg-surface-secondary",
+              "text-text-secondary",
               "transition-colors",
             )}
             title="Zoom Out"
@@ -160,9 +160,9 @@ export function GraphControls({
             onClick={onFitToScreen}
             className={clsx(
               "flex-1 px-3 py-2 rounded",
-              "bg-slate-100 dark:bg-slate-700",
-              "hover:bg-slate-200 dark:hover:bg-slate-600",
-              "text-slate-700 dark:text-slate-300",
+              "bg-surface-hover",
+              "hover:bg-surface-secondary",
+              "text-text-secondary",
               "transition-colors",
             )}
             title="Fit to Screen"
@@ -173,9 +173,9 @@ export function GraphControls({
             onClick={onResetZoom}
             className={clsx(
               "flex-1 px-3 py-2 rounded",
-              "bg-slate-100 dark:bg-slate-700",
-              "hover:bg-slate-200 dark:hover:bg-slate-600",
-              "text-slate-700 dark:text-slate-300",
+              "bg-surface-hover",
+              "hover:bg-surface-secondary",
+              "text-text-secondary",
               "transition-colors",
             )}
             title="Reset Zoom"
@@ -187,7 +187,7 @@ export function GraphControls({
 
       {/* Layout Selection */}
       <div className="flex flex-col gap-2">
-        <h4 className="font-semibold text-slate-700 dark:text-slate-300">
+        <h4 className="font-semibold text-text-secondary">
           Layout
         </h4>
         <div className="grid grid-cols-2 gap-1">
@@ -200,7 +200,7 @@ export function GraphControls({
                 "transition-colors",
                 layout === option.value
                   ? "bg-blue-500 text-white"
-                  : "bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600",
+                  : "bg-surface-hover text-text-secondary hover:bg-surface-secondary",
               )}
             >
               <span className="mr-1">{option.icon}</span>
@@ -213,7 +213,7 @@ export function GraphControls({
       {/* Simulation Controls (Force layout only) */}
       {layout === "force" && (
         <div className="flex flex-col gap-2">
-          <h4 className="font-semibold text-slate-700 dark:text-slate-300">
+          <h4 className="font-semibold text-text-secondary">
             Physics
           </h4>
           <div className="flex gap-1">
@@ -233,9 +233,9 @@ export function GraphControls({
               onClick={onRestartSimulation}
               className={clsx(
                 "flex-1 px-3 py-2 rounded",
-                "bg-slate-100 dark:bg-slate-700",
-                "hover:bg-slate-200 dark:hover:bg-slate-600",
-                "text-slate-700 dark:text-slate-300",
+                "bg-surface-hover",
+                "hover:bg-surface-secondary",
+                "text-text-secondary",
                 "transition-colors",
               )}
             >
@@ -247,7 +247,7 @@ export function GraphControls({
 
       {/* Node Type Filters */}
       <div className="flex flex-col gap-2">
-        <h4 className="font-semibold text-slate-700 dark:text-slate-300">
+        <h4 className="font-semibold text-text-secondary">
           Node Types
         </h4>
         <div className="flex flex-col gap-1">
@@ -260,7 +260,7 @@ export function GraphControls({
                 key={option.value}
                 className={clsx(
                   "flex items-center gap-2 px-2 py-1 rounded cursor-pointer",
-                  "hover:bg-slate-50 dark:hover:bg-slate-700/50",
+                  "hover:bg-surface-hover",
                   "transition-colors",
                 )}
               >
@@ -296,8 +296,8 @@ export function GraphControls({
                   className={clsx(
                     "text-xs",
                     isActive
-                      ? "text-slate-700 dark:text-slate-300"
-                      : "text-slate-400 dark:text-slate-500",
+                      ? "text-text-secondary"
+                      : "text-text-muted",
                   )}
                 >
                   {option.label}
@@ -310,7 +310,7 @@ export function GraphControls({
 
       {/* Confidence Threshold */}
       <div className="flex flex-col gap-2">
-        <h4 className="font-semibold text-slate-700 dark:text-slate-300">
+        <h4 className="font-semibold text-text-secondary">
           Min Confidence: {Math.round(filters.minConfidence * 100)}%
         </h4>
         <input
@@ -332,16 +332,16 @@ export function GraphControls({
           onChange={(e) =>
             onFiltersChange({ showUnverified: e.target.checked })
           }
-          className="rounded border-slate-300 text-blue-500 focus:ring-blue-500"
+          className="rounded border-border-hover text-blue-500 focus:ring-primary"
         />
-        <span className="text-xs text-slate-700 dark:text-slate-300">
+        <span className="text-xs text-text-secondary">
           Show unverified
         </span>
       </label>
 
       {/* Display Options */}
       <div className="flex flex-col gap-2">
-        <h4 className="font-semibold text-slate-700 dark:text-slate-300">
+        <h4 className="font-semibold text-text-secondary">
           Display
         </h4>
         <label className="flex items-center gap-2 cursor-pointer">
@@ -351,9 +351,9 @@ export function GraphControls({
             onChange={(e) =>
               onRenderOptionsChange({ showLabels: e.target.checked })
             }
-            className="rounded border-slate-300 text-blue-500 focus:ring-blue-500"
+            className="rounded border-border-hover text-blue-500 focus:ring-primary"
           />
-          <span className="text-xs text-slate-700 dark:text-slate-300">
+          <span className="text-xs text-text-secondary">
             Show labels
           </span>
         </label>
@@ -364,9 +364,9 @@ export function GraphControls({
             onChange={(e) =>
               onRenderOptionsChange({ showEdgeLabels: e.target.checked })
             }
-            className="rounded border-slate-300 text-blue-500 focus:ring-blue-500"
+            className="rounded border-border-hover text-blue-500 focus:ring-primary"
           />
-          <span className="text-xs text-slate-700 dark:text-slate-300">
+          <span className="text-xs text-text-secondary">
             Show edge labels
           </span>
         </label>
@@ -377,9 +377,9 @@ export function GraphControls({
             onChange={(e) =>
               onRenderOptionsChange({ highlightNeighbors: e.target.checked })
             }
-            className="rounded border-slate-300 text-blue-500 focus:ring-blue-500"
+            className="rounded border-border-hover text-blue-500 focus:ring-primary"
           />
-          <span className="text-xs text-slate-700 dark:text-slate-300">
+          <span className="text-xs text-text-secondary">
             Highlight neighbors
           </span>
         </label>
@@ -390,9 +390,9 @@ export function GraphControls({
         onClick={onResetFilters}
         className={clsx(
           "w-full px-3 py-2 rounded",
-          "bg-slate-100 dark:bg-slate-700",
-          "hover:bg-slate-200 dark:hover:bg-slate-600",
-          "text-slate-700 dark:text-slate-300",
+          "bg-surface-hover",
+          "hover:bg-surface-secondary",
+          "text-text-secondary",
           "text-xs font-medium",
           "transition-colors",
         )}

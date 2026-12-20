@@ -1,5 +1,5 @@
-import { Module } from "@nestjs/common.js";
-import { AdminController } from "./admin.controller.js.js";
+import { Module } from "@nestjs/common";
+import { AdminController } from "./admin.controller";
 
 @Module({
   imports: [],

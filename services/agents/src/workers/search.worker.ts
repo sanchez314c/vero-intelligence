@@ -222,9 +222,9 @@ export class SearchWorker extends EventEmitter {
       const limitedResults = filteredResults.slice(0, config.maxResults);
 
       // Extract unique sources
-      const sources = [
-        ...new Set(limitedResults.map((r: { source: string }) => r.source)),
-      ];
+      const sources: string[] = Array.from(
+        new Set(limitedResults.map((r: { source: string }) => r.source as string)),
+      );
 
       return {
         type: "search",

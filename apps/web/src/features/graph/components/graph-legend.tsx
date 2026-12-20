@@ -130,8 +130,8 @@ export function GraphLegend({
       <div
         className={clsx(
           "flex flex-wrap gap-3 p-3",
-          "bg-white dark:bg-slate-800",
-          "border border-slate-200 dark:border-slate-700",
+          "bg-surface",
+          "border border-border",
           "rounded-lg shadow-sm",
           className,
         )}
@@ -154,7 +154,7 @@ export function GraphLegend({
                 color={NODE_COLORS[type]}
                 size={14}
               />
-              <span className="text-xs text-slate-600 dark:text-slate-400">
+              <span className="text-xs text-text-muted">
                 {label}
               </span>
             </button>
@@ -168,13 +168,13 @@ export function GraphLegend({
     <div
       className={clsx(
         "flex flex-col gap-2 p-4",
-        "bg-white dark:bg-slate-800",
-        "border border-slate-200 dark:border-slate-700",
+        "bg-surface",
+        "border border-border",
         "rounded-lg shadow-sm",
         className,
       )}
     >
-      <h4 className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase">
+      <h4 className="text-xs font-semibold text-text-muted uppercase">
         Node Types
       </h4>
 
@@ -188,7 +188,7 @@ export function GraphLegend({
               onClick={() => onToggleType?.(type)}
               className={clsx(
                 "w-full flex items-center gap-3 p-2 rounded",
-                "hover:bg-slate-50 dark:hover:bg-slate-700/50",
+                "hover:bg-surface-hover",
                 "transition-all",
                 !isActive && "opacity-40",
               )}
@@ -199,10 +199,10 @@ export function GraphLegend({
                 size={20}
               />
               <div className="flex-1 text-left">
-                <p className="text-sm font-medium text-slate-700 dark:text-slate-300">
+                <p className="text-sm font-medium text-text-secondary">
                   {label}
                 </p>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
+                <p className="text-xs text-text-muted">
                   {description}
                 </p>
               </div>
@@ -212,7 +212,7 @@ export function GraphLegend({
                     "w-4 h-4 rounded border-2 flex items-center justify-center",
                     isActive
                       ? "border-blue-500 bg-blue-500"
-                      : "border-slate-300 dark:border-slate-600",
+                      : "border-border-hover",
                   )}
                 >
                   {isActive && (
@@ -236,8 +236,8 @@ export function GraphLegend({
       </div>
 
       {/* Edge styles legend */}
-      <div className="mt-4 pt-4 border-t border-slate-200 dark:border-slate-700">
-        <h4 className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase mb-2">
+      <div className="mt-4 pt-4 border-t border-border">
+        <h4 className="text-xs font-semibold text-text-muted uppercase mb-2">
           Edge Styles
         </h4>
         <div className="space-y-2">
@@ -252,7 +252,7 @@ export function GraphLegend({
                 strokeWidth="2"
               />
             </svg>
-            <span className="text-xs text-slate-600 dark:text-slate-400">
+            <span className="text-xs text-text-muted">
               Confirmed
             </span>
           </div>
@@ -268,7 +268,7 @@ export function GraphLegend({
                 strokeDasharray="6,3"
               />
             </svg>
-            <span className="text-xs text-slate-600 dark:text-slate-400">
+            <span className="text-xs text-text-muted">
               Inferred
             </span>
           </div>
@@ -284,7 +284,7 @@ export function GraphLegend({
                 strokeDasharray="2,3"
               />
             </svg>
-            <span className="text-xs text-slate-600 dark:text-slate-400">
+            <span className="text-xs text-text-muted">
               Uncertain
             </span>
           </div>
@@ -292,18 +292,18 @@ export function GraphLegend({
       </div>
 
       {/* Confidence indicator */}
-      <div className="mt-4 pt-4 border-t border-slate-200 dark:border-slate-700">
-        <h4 className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase mb-2">
+      <div className="mt-4 pt-4 border-t border-border">
+        <h4 className="text-xs font-semibold text-text-muted uppercase mb-2">
           Confidence
         </h4>
         <div className="flex items-center gap-2">
           <div className="flex-1 h-3 rounded-full bg-gradient-to-r from-red-500 via-amber-500 to-green-500 opacity-80" />
         </div>
         <div className="flex justify-between mt-1">
-          <span className="text-xs text-slate-500 dark:text-slate-400">
+          <span className="text-xs text-text-muted">
             Low
           </span>
-          <span className="text-xs text-slate-500 dark:text-slate-400">
+          <span className="text-xs text-text-muted">
             High
           </span>
         </div>

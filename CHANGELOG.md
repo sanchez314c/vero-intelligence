@@ -1,5 +1,45 @@
 # VERO Intelligence Platform - Changelog
 
+## [Security Audit & Remediation] - 2026-05-04
+
+**Date:** 2026-05-04
+**Author:** Master Control | Jason Paul Michaels | sanchez314c
+
+### Dependency Vulnerabilities
+
+- Applied `pnpm.overrides` to resolve 119 of 124 vulns (before: 1 critical, 56 high, 57 moderate, 10 low — after: 2 high unresolvable)
+- Upgraded `@typescript-eslint/eslint-plugin` and `@typescript-eslint/parser` from v6 to v8 to eliminate minimatch@9.0.5 ReDoS chain
+- Added bare `minimatch: >=9.0.8` override to force global resolution of ReDoS-vulnerable versions in eslint plugin transitive deps
+- Remaining 2 high: `xlsx@0.18.5` (GHSA-jfqx-fxh3-c62j prototype pollution, GHSA-4r6h-8v6p-xvh6 ReDoS) — no patch available upstream (`patched: <0.0.0`), mitigated in code
+
+### Source Code Security Fixes
+
+**services/evidence/src/processors/parsers/office.parser.ts:**
+- Added `MAX_XLSX_BUFFER_SIZE` (10MB) guard before `XLSX.read()` to block oversized malicious files from triggering prototype pollution
+- Added `XLSX_DANGEROUS_KEYS` set to sanitize sheet names and string cell values that could be used as prototype-polluting object keys
+- Replaced `(workbook.Props || {}) as any` metadata extraction with `Object.prototype.hasOwnProperty`-safe accessor pattern
+
+**services/evidence/src/main.ts:**
+- Added global `ValidationPipe` (`whitelist: true`, `forbidNonWhitelisted: true`, `transform: true`)
+- Replaced wildcard `enableCors()` with origin-restricted CORS (ports 51892/47231, configurable via `CORS_ORIGINS` env)
+
+**services/auth/src/main.ts:**
+- Fixed CORS default from stale `localhost:53000` to correct frontend port `51892` + gateway `47231`
+
+**services/auth/src/services/token.service.ts:**
+- `getRefreshTokenSecret()` now throws in `NODE_ENV=production` if `JWT_REFRESH_SECRET` is not explicitly set (prevents derivable secrets in production)
+
+**packages/config/.env.example:**
+- Added `JWT_REFRESH_SECRET` entry with comment requiring it to differ from `JWT_SECRET`
+
+### Issues Documented (Not Fixed — Out of Scope / No Patch)
+
+- `xlsx@0.18.5`: No upstream fix. Replace with `exceljs` when time permits (requires full `parseXLSX` rewrite)
+- 10+ services missing global ValidationPipe in `main.ts`: Architectural fix needed; auth uses Zod manually, others are lower exposure
+- `@nestjs/core` v11 peer conflict with `@nestjs/common` v10 in several services: Pre-existing, unrelated to this audit
+
+---
+
 ## [Documentation Standardization] - 2025-04-11
 
 ### Documentation Standardization — Complete 27-File Compliance

@@ -4,8 +4,8 @@
  * @module @vero/admin/dto
  */
 
-import { z } from "zod.js";
-import { UserRoleEnum } from "./create-user.dto.js.js";
+import { z } from "zod";
+import { UserRoleEnum } from "./create-user.dto";
 
 /**
  * Update user DTO schema - all fields optional

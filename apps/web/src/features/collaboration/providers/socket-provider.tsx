@@ -18,7 +18,7 @@ import type { SocketState, SocketRoom } from "../types";
 import { SocketEvent } from "../types";
 
 const SOCKET_URL =
-  process.env.NEXT_PUBLIC_SOCKET_URL || "http://localhost:51000";
+  process.env.NEXT_PUBLIC_SOCKET_URL || "http://localhost:47231";
 const RECONNECTION_ATTEMPTS = 5;
 const RECONNECTION_DELAY = 1000;
 

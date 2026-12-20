@@ -46,7 +46,7 @@ const actionConfig: Record<
 export function CustodyChain({ events, className }: CustodyChainProps) {
   if (events.length === 0) {
     return (
-      <div className={cn("text-center text-sm text-slate-500", className)}>
+      <div className={cn("text-center text-sm text-text-muted", className)}>
         No custody events recorded
       </div>
     );
@@ -74,14 +74,14 @@ export function CustodyChain({ events, className }: CustodyChainProps) {
           >
             {/* Timeline line */}
             {!isLast && (
-              <div className="absolute left-[17px] top-9 h-full w-0.5 bg-slate-700" />
+              <div className="absolute left-[17px] top-9 h-full w-0.5 bg-border" />
             )}
 
             {/* Icon */}
             <div
               className={cn(
-                "relative z-10 flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full border bg-slate-800",
-                "border-slate-600",
+                "relative z-10 flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full border bg-surface",
+                "border-border",
               )}
             >
               <Icon size={16} className={config.color} />
@@ -91,15 +91,15 @@ export function CustodyChain({ events, className }: CustodyChainProps) {
             <div className="min-w-0 flex-1 pb-6">
               <div className="flex items-start justify-between gap-2">
                 <div>
-                  <p className="text-sm font-medium text-slate-200">
+                  <p className="text-sm font-medium text-text-primary">
                     {config.label}
                   </p>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-text-muted">
                     {formatDateTime(event.timestamp)}
                   </p>
                 </div>
                 <div
-                  className="flex h-6 w-6 items-center justify-center rounded-full bg-slate-700 text-xs font-medium text-slate-400"
+                  className="flex h-6 w-6 items-center justify-center rounded-full bg-surface-hover text-xs font-medium text-text-muted"
                   title={`User: ${event.userId}`}
                 >
                   <User size={12} />
@@ -108,13 +108,13 @@ export function CustodyChain({ events, className }: CustodyChainProps) {
 
               {/* Notes */}
               {event.notes && (
-                <p className="mt-1.5 text-sm text-slate-400">{event.notes}</p>
+                <p className="mt-1.5 text-sm text-text-muted">{event.notes}</p>
               )}
 
               {/* Hash info */}
               {event.currentHash && (
-                <div className="mt-2 rounded bg-slate-800 px-2 py-1">
-                  <p className="font-mono text-xs text-slate-500">
+                <div className="mt-2 rounded bg-surface px-2 py-1">
+                  <p className="font-mono text-xs text-text-muted">
                     Hash: {event.currentHash.slice(0, 16)}...
                   </p>
                 </div>
@@ -155,7 +155,7 @@ export function CustodyChainCompact({
         return (
           <div
             key={event.id}
-            className="flex h-6 w-6 items-center justify-center rounded-full bg-slate-700"
+            className="flex h-6 w-6 items-center justify-center rounded-full bg-surface-hover"
             title={`${config.label} - ${formatDateTime(event.timestamp)}`}
           >
             <Icon size={12} className={config.color} />
@@ -163,7 +163,7 @@ export function CustodyChainCompact({
         );
       })}
       {remainingCount > 0 && (
-        <span className="ml-1 text-xs text-slate-500">
+        <span className="ml-1 text-xs text-text-muted">
           +{remainingCount} more
         </span>
       )}

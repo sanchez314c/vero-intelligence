@@ -10,10 +10,11 @@ async function bootstrap() {
     logger: ["error", "warn", "log"],
   });
 
-  // Enable CORS
+  // Enable CORS — restrict to known origins (frontend port 51892, gateway 47231)
   app.enableCors({
     origin: process.env["CORS_ORIGINS"]?.split(",") || [
-      "http://localhost:53000",
+      "http://localhost:51892",
+      "http://localhost:47231",
     ],
     credentials: true,
   });

@@ -4,7 +4,7 @@
  * @module @vero/admin/entities
  */
 
-import { z } from "zod.js";
+import { z } from "zod";
 
 /**
  * Audit action types for tracking administrative operations

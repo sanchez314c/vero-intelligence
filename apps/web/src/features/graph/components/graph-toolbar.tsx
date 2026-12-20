@@ -44,19 +44,19 @@ export function GraphToolbar({
     <div
       className={clsx(
         "flex items-center justify-between gap-4 px-4 py-3",
-        "bg-white dark:bg-slate-800",
-        "border-b border-slate-200 dark:border-slate-700",
+        "bg-surface",
+        "border-b border-border",
         className,
       )}
     >
       {/* Left side - Title and stats */}
       <div className="flex items-center gap-4">
-        <h1 className="text-lg font-semibold text-slate-900 dark:text-white">
+        <h1 className="text-lg font-semibold text-text-primary">
           {title}
         </h1>
 
         {stats && (
-          <div className="flex items-center gap-3 text-sm text-slate-500 dark:text-slate-400">
+          <div className="flex items-center gap-3 text-sm text-text-muted">
             <span className="flex items-center gap-1">
               <svg className="w-4 h-4" viewBox="0 0 20 20" fill="currentColor">
                 <path
@@ -67,14 +67,14 @@ export function GraphToolbar({
               </svg>
               {stats.totalNodes} nodes
             </span>
-            <span className="text-slate-300 dark:text-slate-600">|</span>
+            <span className="text-text-muted">|</span>
             <span className="flex items-center gap-1">
               <svg className="w-4 h-4" viewBox="0 0 20 20" fill="currentColor">
                 <path d="M12.586 4.586a2 2 0 112.828 2.828l-3 3a2 2 0 01-2.828 0 1 1 0 00-1.414 1.414 4 4 0 005.656 0l3-3a4 4 0 00-5.656-5.656l-1.5 1.5a1 1 0 101.414 1.414l1.5-1.5zm-5 5a2 2 0 012.828 0 1 1 0 101.414-1.414 4 4 0 00-5.656 0l-3 3a4 4 0 105.656 5.656l1.5-1.5a1 1 0 10-1.414-1.414l-1.5 1.5a2 2 0 11-2.828-2.828l3-3z" />
               </svg>
               {stats.totalEdges} edges
             </span>
-            <span className="text-slate-300 dark:text-slate-600">|</span>
+            <span className="text-text-muted">|</span>
             <span
               className={clsx(
                 "flex items-center gap-1",
@@ -125,9 +125,9 @@ export function GraphToolbar({
           onClick={onAddEdge}
           className={clsx(
             "inline-flex items-center gap-1.5 px-3 py-1.5 rounded",
-            "bg-slate-100 dark:bg-slate-700",
-            "hover:bg-slate-200 dark:hover:bg-slate-600",
-            "text-slate-700 dark:text-slate-300 text-sm font-medium",
+            "bg-surface-hover",
+            "hover:bg-surface-secondary",
+            "text-text-secondary text-sm font-medium",
             "transition-colors",
           )}
         >
@@ -137,7 +137,7 @@ export function GraphToolbar({
           Add Edge
         </button>
 
-        <div className="w-px h-6 bg-slate-200 dark:bg-slate-700 mx-1" />
+        <div className="w-px h-6 bg-border mx-1" />
 
         {/* Refresh button */}
         <button
@@ -145,9 +145,9 @@ export function GraphToolbar({
           disabled={isLoading}
           className={clsx(
             "p-2 rounded",
-            "bg-slate-100 dark:bg-slate-700",
-            "hover:bg-slate-200 dark:hover:bg-slate-600",
-            "text-slate-600 dark:text-slate-400",
+            "bg-surface-hover",
+            "hover:bg-surface-secondary",
+            "text-text-muted",
             "transition-colors",
             "disabled:opacity-50 disabled:cursor-not-allowed",
           )}
@@ -171,9 +171,9 @@ export function GraphToolbar({
           onClick={onExport}
           className={clsx(
             "p-2 rounded",
-            "bg-slate-100 dark:bg-slate-700",
-            "hover:bg-slate-200 dark:hover:bg-slate-600",
-            "text-slate-600 dark:text-slate-400",
+            "bg-surface-hover",
+            "hover:bg-surface-secondary",
+            "text-text-muted",
             "transition-colors",
           )}
           title="Export graph"
@@ -192,9 +192,9 @@ export function GraphToolbar({
           onClick={onToggleFullscreen}
           className={clsx(
             "p-2 rounded",
-            "bg-slate-100 dark:bg-slate-700",
-            "hover:bg-slate-200 dark:hover:bg-slate-600",
-            "text-slate-600 dark:text-slate-400",
+            "bg-surface-hover",
+            "hover:bg-surface-secondary",
+            "text-text-muted",
             "transition-colors",
           )}
           title={isFullscreen ? "Exit fullscreen" : "Fullscreen"}

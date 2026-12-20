@@ -248,14 +248,24 @@ export class TokenService {
   }
 
   /**
-   * Gets refresh token secret from environment
-   * Falls back to JWT_SECRET with suffix if not separately configured
+   * Gets refresh token secret from environment.
+   * JWT_REFRESH_SECRET must be set independently of JWT_SECRET for security.
+   * Falls back to JWT_SECRET with suffix only in development; warns loudly in production.
    * @returns Refresh token secret string
    */
   private getRefreshTokenSecret(): string {
-    const secret =
-      process.env["JWT_REFRESH_SECRET"] || `${this.getJwtSecret()}_refresh`;
-    return secret;
+    const explicit = process.env["JWT_REFRESH_SECRET"];
+    if (explicit) {
+      return explicit;
+    }
+    if (process.env["NODE_ENV"] === "production") {
+      throw new Error(
+        "JWT_REFRESH_SECRET environment variable must be set in production. " +
+          "Using a derived secret from JWT_SECRET is insecure.",
+      );
+    }
+    // Development fallback only — not suitable for production
+    return `${this.getJwtSecret()}_refresh`;
   }
 
   /**

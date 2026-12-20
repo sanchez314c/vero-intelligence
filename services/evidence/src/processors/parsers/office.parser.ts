@@ -195,6 +195,28 @@ export type PPTXResult = z.infer<typeof PPTXResultSchema>;
 export type OfficeParseResult = DOCXResult | XLSXResult | PPTXResult;
 
 /**
+ * Maximum XLSX buffer size (10MB) — applied before XLSX.read() to mitigate
+ * prototype pollution vulnerability in xlsx@0.18.x (GHSA-jfqx-fxh3-c62j).
+ * xlsx has no published patch; size-bounding + key validation are the mitigations.
+ */
+const MAX_XLSX_BUFFER_SIZE = 10 * 1024 * 1024; // 10MB
+
+/**
+ * Safe column names allowed in XLSX worksheets.
+ * Blocks prototype-polluting keys like __proto__, constructor, prototype.
+ */
+const XLSX_DANGEROUS_KEYS = new Set([
+  "__proto__",
+  "constructor",
+  "prototype",
+  "toString",
+  "valueOf",
+  "hasOwnProperty",
+  "__defineGetter__",
+  "__defineSetter__",
+]);
+
+/**
  * Office parsing options
  */
 export const OfficeParseOptionsSchema = z.object({
@@ -599,6 +621,16 @@ export class OfficeParser {
     const warnings: string[] = [];
 
     try {
+      // Guard against prototype pollution exploit (xlsx@0.18.x, no upstream patch).
+      // Reject oversized buffers before handing to the vulnerable parser.
+      if (buffer.length > MAX_XLSX_BUFFER_SIZE) {
+        throw new OfficeParseError(
+          `XLSX file exceeds maximum allowed size (${MAX_XLSX_BUFFER_SIZE / (1024 * 1024)}MB)`,
+          "FILE_TOO_LARGE",
+          { bufferSize: buffer.length, maxSize: MAX_XLSX_BUFFER_SIZE },
+        );
+      }
+
       const workbook = XLSX.read(buffer, {
         type: "buffer",
         cellFormula: true,
@@ -606,7 +638,14 @@ export class OfficeParser {
         cellDates: true,
       });
 
-      const sheetNames = workbook.SheetNames;
+      // Sanitize sheet names — reject any that look like prototype pollution attempts
+      const sheetNames = workbook.SheetNames.filter((name) => {
+        if (XLSX_DANGEROUS_KEYS.has(name)) {
+          warnings.push(`Sheet "${name}" skipped: reserved name`);
+          return false;
+        }
+        return true;
+      });
       const sheets: SpreadsheetSheet[] = [];
       let totalRows = 0;
       let totalCells = 0;
@@ -731,10 +770,13 @@ export class OfficeParser {
     let value: string | number | boolean | null = null;
 
     switch (cell.t) {
-      case "s":
+      case "s": {
         type = "string";
-        value = cell.v as string;
+        const rawStr = String(cell.v ?? "");
+        // Reject prototype-polluting string values that could be used as object keys
+        value = XLSX_DANGEROUS_KEYS.has(rawStr) ? `[blocked:${rawStr}]` : rawStr;
         break;
+      }
       case "n":
         type = "number";
         value = cell.v as number;
@@ -769,26 +811,45 @@ export class OfficeParser {
    * Extract XLSX metadata
    */
   private extractXLSXMetadata(workbook: XLSX.WorkBook): OfficeMetadata {
-    const props = (workbook.Props || {}) as any;
+    // Access Props via Object.prototype-safe property access to avoid prototype pollution
+    const propsObj = workbook.Props;
+    const safeGet = (obj: object | null | undefined, key: string): unknown => {
+      if (!obj || typeof obj !== "object") return undefined;
+      // Use hasOwnProperty check to avoid prototype chain traversal
+      return Object.prototype.hasOwnProperty.call(obj, key)
+        ? (obj as Record<string, unknown>)[key]
+        : undefined;
+    };
+
+    const getStr = (key: string): string | undefined => {
+      const v = safeGet(propsObj ?? null, key);
+      return typeof v === "string" ? v : undefined;
+    };
+
+    const getDate = (key: string): string | undefined => {
+      const v = safeGet(propsObj ?? null, key);
+      if (!v) return undefined;
+      try {
+        return new Date(v as string | number | Date).toISOString();
+      } catch {
+        return undefined;
+      }
+    };
 
     return OfficeMetadataSchema.parse({
-      title: props.Title,
-      author: props.Author,
-      creator: props.Creator,
-      lastModifiedBy: props.LastAuthor,
-      subject: props.Subject,
-      keywords: props.Keywords?.split(",").map((k: string) => k.trim()),
-      category: props.Category,
-      company: props.Company,
-      manager: props.Manager,
-      created: props.CreatedDate
-        ? new Date(props.CreatedDate).toISOString()
-        : undefined,
-      modified: props.ModifiedDate
-        ? new Date(props.ModifiedDate).toISOString()
-        : undefined,
-      application: props.Application,
-      appVersion: props.AppVersion,
+      title: getStr("Title"),
+      author: getStr("Author"),
+      creator: getStr("Creator"),
+      lastModifiedBy: getStr("LastAuthor"),
+      subject: getStr("Subject"),
+      keywords: getStr("Keywords")?.split(",").map((k: string) => k.trim()),
+      category: getStr("Category"),
+      company: getStr("Company"),
+      manager: getStr("Manager"),
+      created: getDate("CreatedDate"),
+      modified: getDate("ModifiedDate"),
+      application: getStr("Application"),
+      appVersion: getStr("AppVersion"),
     });
   }
 

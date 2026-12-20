@@ -8,7 +8,7 @@ import { io, Socket } from "socket.io-client";
 /**
  * WebSocket server URL - connects to Gateway service
  */
-const WS_URL = process.env.NEXT_PUBLIC_WS_URL || "ws://localhost:51000";
+const WS_URL = process.env.NEXT_PUBLIC_WS_URL || "ws://localhost:47231";
 
 /**
  * Socket.io connection options

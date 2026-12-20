@@ -163,8 +163,8 @@ export function GraphMinimap({
   return (
     <div
       className={clsx(
-        "bg-white dark:bg-slate-800",
-        "border border-slate-200 dark:border-slate-700",
+        "bg-surface",
+        "border border-border",
         "rounded-lg shadow-sm",
         "overflow-hidden",
         className,
@@ -211,7 +211,7 @@ export function GraphMinimap({
       </svg>
 
       {/* Label */}
-      <div className="px-2 py-1 text-xs text-center text-slate-500 dark:text-slate-400 border-t border-slate-200 dark:border-slate-700">
+      <div className="px-2 py-1 text-xs text-center text-text-muted border-t border-border">
         Overview
       </div>
     </div>

@@ -123,7 +123,7 @@ export class AnalyzeWorker extends EventEmitter {
       const result = this.parseAnalyzeResponse(
         response,
         config,
-        depthConfig,
+        depthConfig as typeof ANALYSIS_DEPTH_CONFIG["standard"],
         startTime,
       );
 

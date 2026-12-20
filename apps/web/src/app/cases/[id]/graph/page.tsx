@@ -258,7 +258,7 @@ export default function CaseGraphPage() {
           <div className="text-red-500 text-lg font-medium mb-2">
             Failed to load graph
           </div>
-          <p className="text-slate-500 mb-4">{error?.message}</p>
+          <p className="text-text-muted mb-4">{error?.message}</p>
           <button
             onClick={() => refetch()}
             className="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600"
@@ -275,7 +275,7 @@ export default function CaseGraphPage() {
       ref={containerRef}
       className={clsx(
         "flex flex-col h-full",
-        "bg-slate-100 dark:bg-slate-900",
+        "bg-background",
         isFullscreen && "fixed inset-0 z-50",
       )}
     >
@@ -299,7 +299,7 @@ export default function CaseGraphPage() {
       {/* Main content area */}
       <div className="flex-1 flex relative overflow-hidden">
         {/* Left sidebar - Controls */}
-        <aside className="w-64 flex-shrink-0 p-4 overflow-y-auto border-r border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50">
+        <aside className="w-64 flex-shrink-0 p-4 overflow-y-auto border-r border-border bg-surface-secondary">
           {/* Search */}
           {filteredGraph && (
             <div className="mb-4">
@@ -356,10 +356,10 @@ export default function CaseGraphPage() {
         <main className="flex-1 relative">
           {/* Loading overlay */}
           {isLoading && (
-            <div className="absolute inset-0 flex items-center justify-center bg-white/50 dark:bg-slate-900/50 z-10">
+            <div className="absolute inset-0 flex items-center justify-center bg-background/50 z-10">
               <div className="flex flex-col items-center gap-4">
                 <div className="animate-spin h-12 w-12 border-4 border-blue-500 border-t-transparent rounded-full" />
-                <span className="text-slate-600 dark:text-slate-400">
+                <span className="text-text-muted">
                   Loading knowledge graph...
                 </span>
               </div>
@@ -457,8 +457,8 @@ export default function CaseGraphPage() {
         <div
           className={clsx(
             "fixed z-50",
-            "bg-white dark:bg-slate-800",
-            "border border-slate-200 dark:border-slate-700",
+            "bg-surface",
+            "border border-border",
             "rounded-lg shadow-lg",
             "py-1 min-w-[160px]",
           )}
@@ -471,7 +471,7 @@ export default function CaseGraphPage() {
                   handleCenterOnNode(contextMenu.nodeId!);
                   closeContextMenu();
                 }}
-                className="w-full px-4 py-2 text-left text-sm hover:bg-slate-100 dark:hover:bg-slate-700"
+                className="w-full px-4 py-2 text-left text-sm hover:bg-surface-hover text-text-secondary"
               >
                 Center on Node
               </button>
@@ -480,7 +480,7 @@ export default function CaseGraphPage() {
                   /* TODO: Expand neighbors */
                   closeContextMenu();
                 }}
-                className="w-full px-4 py-2 text-left text-sm hover:bg-slate-100 dark:hover:bg-slate-700"
+                className="w-full px-4 py-2 text-left text-sm hover:bg-surface-hover text-text-secondary"
               >
                 Expand Neighbors
               </button>
@@ -489,11 +489,11 @@ export default function CaseGraphPage() {
                   /* TODO: Hide node */
                   closeContextMenu();
                 }}
-                className="w-full px-4 py-2 text-left text-sm hover:bg-slate-100 dark:hover:bg-slate-700"
+                className="w-full px-4 py-2 text-left text-sm hover:bg-surface-hover text-text-secondary"
               >
                 Hide Node
               </button>
-              <div className="border-t border-slate-200 dark:border-slate-700 my-1" />
+              <div className="border-t border-border my-1" />
             </>
           )}
           <button
@@ -501,7 +501,7 @@ export default function CaseGraphPage() {
               handleFitToScreen();
               closeContextMenu();
             }}
-            className="w-full px-4 py-2 text-left text-sm hover:bg-slate-100 dark:hover:bg-slate-700"
+            className="w-full px-4 py-2 text-left text-sm text-text-secondary hover:bg-surface-hover"
           >
             Fit to Screen
           </button>
@@ -510,7 +510,7 @@ export default function CaseGraphPage() {
               handleResetZoom();
               closeContextMenu();
             }}
-            className="w-full px-4 py-2 text-left text-sm hover:bg-slate-100 dark:hover:bg-slate-700"
+            className="w-full px-4 py-2 text-left text-sm text-text-secondary hover:bg-surface-hover"
           >
             Reset View
           </button>

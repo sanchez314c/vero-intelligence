@@ -5,9 +5,7 @@
 
 // Request DTOs
 export {
-  // Constants
   AdversarialMode,
-  // Schemas
   AdversarialModeSchema,
   CitationSchema,
   DialogueMessageSchema,
@@ -16,8 +14,6 @@ export {
   ContinueDialogueRequestSchema,
   RequestAssessmentSchema,
   ModeSpecificChallengeRequestSchema,
-  // Types
-  type AdversarialMode,
   type Citation,
   type DialogueMessage,
   type ReasoningStep,
@@ -25,7 +21,6 @@ export {
   type ContinueDialogueRequest,
   type RequestAssessment,
   type ModeSpecificChallengeRequest,
-  // Validators
   validateInitiateChallengeRequest,
   validateContinueDialogueRequest,
   validateRequestAssessment,
@@ -35,9 +30,7 @@ export {
 
 // Response DTOs
 export {
-  // Constants
   DialogueSessionState,
-  // Schemas
   DialogueSessionStateSchema,
   ConfidenceTrackingSchema,
   ArgumentWeaknessSchema,
@@ -50,8 +43,6 @@ export {
   ModeSpecificResponseSchema,
   SessionSummarySchema,
   ListSessionsResponseSchema,
-  // Types
-  type DialogueSessionState,
   type ConfidenceTracking,
   type ArgumentWeakness,
   type ArgumentStrength,

@@ -153,7 +153,7 @@ export function CaseForm({
       <div>
         <label
           htmlFor="title"
-          className="mb-2 block text-sm font-medium text-slate-200"
+          className="mb-2 block text-sm font-medium text-text-secondary"
         >
           Case Title <span className="text-red-400">*</span>
         </label>
@@ -165,10 +165,10 @@ export function CaseForm({
           onChange={handleInputChange}
           placeholder="Enter a descriptive title for the case"
           className={cn(
-            "w-full rounded-lg border bg-slate-800 px-4 py-2.5 text-slate-100",
-            "placeholder:text-slate-500",
+            "w-full rounded-lg border bg-surface px-4 py-2.5 text-text-primary",
+            "placeholder:text-text-muted",
             "focus:outline-none focus:ring-2 focus:ring-emerald-500",
-            errors.title ? "border-red-500" : "border-slate-600",
+            errors.title ? "border-red-500" : "border-border",
           )}
         />
         {errors.title && (
@@ -180,7 +180,7 @@ export function CaseForm({
       <div>
         <label
           htmlFor="description"
-          className="mb-2 block text-sm font-medium text-slate-200"
+          className="mb-2 block text-sm font-medium text-text-secondary"
         >
           Description
         </label>
@@ -192,16 +192,16 @@ export function CaseForm({
           rows={4}
           placeholder="Provide context and background for this investigation"
           className={cn(
-            "w-full resize-none rounded-lg border bg-slate-800 px-4 py-2.5 text-slate-100",
-            "placeholder:text-slate-500",
+            "w-full resize-none rounded-lg border bg-surface px-4 py-2.5 text-text-primary",
+            "placeholder:text-text-muted",
             "focus:outline-none focus:ring-2 focus:ring-emerald-500",
-            errors.description ? "border-red-500" : "border-slate-600",
+            errors.description ? "border-red-500" : "border-border",
           )}
         />
         {errors.description && (
           <p className="mt-1 text-sm text-red-400">{errors.description}</p>
         )}
-        <p className="mt-1 text-xs text-slate-500">
+        <p className="mt-1 text-xs text-text-muted">
           {formData.description.length}/10000 characters
         </p>
       </div>
@@ -211,7 +211,7 @@ export function CaseForm({
         <div>
           <label
             htmlFor="status"
-            className="mb-2 block text-sm font-medium text-slate-200"
+            className="mb-2 block text-sm font-medium text-text-secondary"
           >
             Status
           </label>
@@ -221,7 +221,7 @@ export function CaseForm({
             value={formData.status}
             onChange={handleInputChange}
             className={cn(
-              "w-full rounded-lg border border-slate-600 bg-slate-800 px-4 py-2.5 text-slate-100",
+              "w-full rounded-lg border border-border bg-surface px-4 py-2.5 text-text-primary",
               "focus:outline-none focus:ring-2 focus:ring-emerald-500",
             )}
           >
@@ -236,7 +236,7 @@ export function CaseForm({
         <div>
           <label
             htmlFor="priority"
-            className="mb-2 block text-sm font-medium text-slate-200"
+            className="mb-2 block text-sm font-medium text-text-secondary"
           >
             Priority
           </label>
@@ -246,7 +246,7 @@ export function CaseForm({
             value={formData.priority}
             onChange={handleInputChange}
             className={cn(
-              "w-full rounded-lg border border-slate-600 bg-slate-800 px-4 py-2.5 text-slate-100",
+              "w-full rounded-lg border border-border bg-surface px-4 py-2.5 text-text-primary",
               "focus:outline-none focus:ring-2 focus:ring-emerald-500",
             )}
           >
@@ -263,7 +263,7 @@ export function CaseForm({
       <div>
         <label
           htmlFor="dueDate"
-          className="mb-2 block text-sm font-medium text-slate-200"
+          className="mb-2 block text-sm font-medium text-text-secondary"
         >
           Due Date
         </label>
@@ -274,7 +274,7 @@ export function CaseForm({
           value={formData.dueDate}
           onChange={handleInputChange}
           className={cn(
-            "w-full rounded-lg border border-slate-600 bg-slate-800 px-4 py-2.5 text-slate-100",
+            "w-full rounded-lg border border-border bg-surface px-4 py-2.5 text-text-primary",
             "focus:outline-none focus:ring-2 focus:ring-emerald-500",
           )}
         />
@@ -282,7 +282,7 @@ export function CaseForm({
 
       {/* Tags */}
       <div>
-        <label className="mb-2 block text-sm font-medium text-slate-200">
+        <label className="mb-2 block text-sm font-medium text-text-secondary">
           Tags
         </label>
         <div className="flex gap-2">
@@ -294,8 +294,8 @@ export function CaseForm({
             placeholder="Add a tag..."
             maxLength={50}
             className={cn(
-              "flex-1 rounded-lg border border-slate-600 bg-slate-800 px-4 py-2 text-slate-100",
-              "placeholder:text-slate-500",
+              "flex-1 rounded-lg border border-border bg-surface px-4 py-2 text-text-primary",
+              "placeholder:text-text-muted",
               "focus:outline-none focus:ring-2 focus:ring-emerald-500",
             )}
           />
@@ -304,12 +304,12 @@ export function CaseForm({
             onClick={handleAddTag}
             disabled={!tagInput.trim() || formData.tags.length >= 10}
             className={cn(
-              "rounded-lg bg-slate-700 px-4 py-2",
-              "transition-colors hover:bg-slate-600",
+              "rounded-lg bg-surface-hover px-4 py-2",
+              "transition-colors hover:bg-surface-secondary",
               "disabled:cursor-not-allowed disabled:opacity-50",
             )}
           >
-            <Plus size={20} className="text-slate-300" />
+            <Plus size={20} className="text-text-secondary" />
           </button>
         </div>
         {formData.tags.length > 0 && (
@@ -317,33 +317,33 @@ export function CaseForm({
             {formData.tags.map((tag) => (
               <span
                 key={tag}
-                className="inline-flex items-center gap-1.5 rounded-full bg-slate-700 px-3 py-1 text-sm text-slate-300"
+                className="inline-flex items-center gap-1.5 rounded-full bg-surface-hover px-3 py-1 text-sm text-text-secondary"
               >
                 {tag}
                 <button
                   type="button"
                   onClick={() => handleRemoveTag(tag)}
-                  className="rounded-full p-0.5 hover:bg-slate-600"
+                  className="rounded-full p-0.5 hover:bg-surface-secondary"
                 >
-                  <X size={14} className="text-slate-400" />
+                  <X size={14} className="text-text-muted" />
                 </button>
               </span>
             ))}
           </div>
         )}
-        <p className="mt-1 text-xs text-slate-500">
+        <p className="mt-1 text-xs text-text-muted">
           {formData.tags.length}/10 tags
         </p>
       </div>
 
       {/* Actions */}
-      <div className="flex justify-end gap-3 border-t border-slate-700 pt-6">
+      <div className="flex justify-end gap-3 border-t border-border pt-6">
         <button
           type="button"
           onClick={onCancel}
           className={cn(
-            "rounded-lg bg-slate-700 px-6 py-2.5 text-sm font-medium text-slate-200",
-            "transition-colors hover:bg-slate-600",
+            "rounded-lg bg-surface-hover px-6 py-2.5 text-sm font-medium text-text-secondary",
+            "transition-colors hover:bg-surface-secondary",
           )}
         >
           Cancel

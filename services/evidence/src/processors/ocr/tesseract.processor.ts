@@ -6,7 +6,7 @@
  */
 
 import { z } from "zod";
-import { createWorker, Worker, OEM, PSM } from "tesseract";
+import { createWorker, Worker, OEM, PSM } from "tesseract.js";
 import * as fs from "fs";
 import * as path from "path";
 import { Readable } from "stream";

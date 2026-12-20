@@ -1,6 +1,6 @@
 import "reflect-metadata";
 import { NestFactory } from "@nestjs/core";
-import { Logger } from "@nestjs/common";
+import { Logger, ValidationPipe } from "@nestjs/common";
 import { EvidenceModule } from "./evidence.module";
 
 async function bootstrap() {
@@ -11,7 +11,23 @@ async function bootstrap() {
       logger: ["error", "warn", "log"],
     });
 
-    app.enableCors();
+    // Global validation pipe — strips unknown properties and validates all incoming DTOs
+    app.useGlobalPipes(
+      new ValidationPipe({
+        whitelist: true,
+        forbidNonWhitelisted: true,
+        transform: true,
+      }),
+    );
+
+    // Restrict CORS to configured origins only (not wildcard)
+    app.enableCors({
+      origin: process.env["CORS_ORIGINS"]?.split(",") || [
+        "http://localhost:51892",
+        "http://localhost:47231",
+      ],
+      credentials: true,
+    });
 
     const port = process.env.PORT || 39284;
     await app.listen(port);

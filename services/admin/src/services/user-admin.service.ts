@@ -11,18 +11,18 @@ import {
   NotFoundException,
   ConflictException,
   BadRequestException,
-} from "@nestjs/common.js";
-import Database from "better-sqlite3.js";
-import * as bcrypt from "bcrypt.js";
-import { randomUUID, randomBytes } from "crypto.js";
-import type { CreateUserDto, UserRole } from "../dto/create-user.dto.js";
+} from "@nestjs/common";
+import Database from "better-sqlite3";
+import * as bcrypt from "bcrypt";
+import { randomUUID, randomBytes } from "crypto";
+import type { CreateUserDto, UserRole } from "../dto/create-user.dto";
 import type {
   UpdateUserDto,
   ForcePasswordResetDto,
   BulkUserActionDto,
-} from "../dto/update-user.dto.js";
-import { AuditLogService } from "./audit-log.service.js.js";
-import { AuditAction, ResourceType } from "../entities/audit-log.entity.js";
+} from "../dto/update-user.dto";
+import { AuditLogService } from "./audit-log.service";
+import { AuditAction, ResourceType } from "../entities/audit-log.entity";
 
 /**
  * Password hashing configuration

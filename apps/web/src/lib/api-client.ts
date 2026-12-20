@@ -41,7 +41,7 @@ import type {
 } from "@/features/collaboration/types";
 
 const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_URL || "http://localhost:51000";
+  process.env.NEXT_PUBLIC_API_URL || "http://localhost:47231";
 
 /**
  * API Error type for consistent error handling
@@ -588,7 +588,7 @@ class ApiClient {
   }
 
   async searchSuggest(query: string): Promise<{ suggestions: string[] }> {
-    const response = await this.client.get("/search/suggest", {
+    const response = await this.client.get("/search/suggestions", {
       params: { q: query },
     });
     return response.data;

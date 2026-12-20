@@ -82,21 +82,21 @@ export function EvidenceList({
       {/* Header */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-4">
-          <h2 className="text-lg font-semibold text-slate-100">Evidence</h2>
-          <span className="rounded-full bg-slate-700 px-2.5 py-0.5 text-sm text-slate-400">
+          <h2 className="text-lg font-semibold text-text-primary">Evidence</h2>
+          <span className="rounded-full bg-surface-hover px-2.5 py-0.5 text-sm text-text-muted">
             {total} items
           </span>
         </div>
         <div className="flex items-center gap-2">
           {/* View mode toggle */}
-          <div className="flex rounded-lg border border-slate-700 bg-slate-800 p-1">
+          <div className="flex rounded-lg border border-border bg-surface p-1">
             <button
               onClick={() => setViewMode("grid")}
               className={cn(
                 "rounded p-1.5",
                 viewMode === "grid"
-                  ? "bg-slate-700 text-slate-200"
-                  : "text-slate-400 hover:text-slate-300",
+                  ? "bg-surface-hover text-text-primary"
+                  : "text-text-muted hover:text-text-secondary",
               )}
             >
               <Grid size={16} />
@@ -106,8 +106,8 @@ export function EvidenceList({
               className={cn(
                 "rounded p-1.5",
                 viewMode === "list"
-                  ? "bg-slate-700 text-slate-200"
-                  : "text-slate-400 hover:text-slate-300",
+                  ? "bg-surface-hover text-text-primary"
+                  : "text-text-muted hover:text-text-secondary",
               )}
             >
               <List size={16} />
@@ -147,11 +147,11 @@ export function EvidenceList({
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          className="flex flex-col items-center justify-center rounded-lg border border-slate-700 bg-slate-800/50 py-16"
+          className="flex flex-col items-center justify-center rounded-lg border border-border bg-surface/50 py-16"
         >
-          <FileText size={48} className="text-slate-600" />
-          <h3 className="mt-4 font-medium text-slate-300">No evidence found</h3>
-          <p className="mt-1 text-sm text-slate-500">
+          <FileText size={48} className="text-text-muted" />
+          <h3 className="mt-4 font-medium text-text-secondary">No evidence found</h3>
+          <p className="mt-1 text-sm text-text-muted">
             {Object.keys(filters).length > 1
               ? "Try adjusting your filters"
               : "Start by adding your first piece of evidence"}
@@ -189,8 +189,8 @@ export function EvidenceList({
 
       {/* Pagination */}
       {totalPages > 1 && (
-        <div className="flex items-center justify-between border-t border-slate-700 pt-4">
-          <p className="text-sm text-slate-500">
+        <div className="flex items-center justify-between border-t border-border pt-4">
+          <p className="text-sm text-text-muted">
             Showing {(page - 1) * limit + 1} to {Math.min(page * limit, total)}{" "}
             of {total} items
           </p>
@@ -199,9 +199,9 @@ export function EvidenceList({
               onClick={() => handlePageChange(page - 1)}
               disabled={page === 1}
               className={cn(
-                "rounded-lg bg-slate-700 px-3 py-1.5 text-sm font-medium",
+                "rounded-lg bg-surface-hover px-3 py-1.5 text-sm font-medium",
                 "disabled:cursor-not-allowed disabled:opacity-50",
-                page > 1 && "hover:bg-slate-600",
+                page > 1 && "hover:bg-surface-secondary",
               )}
             >
               Previous
@@ -225,7 +225,7 @@ export function EvidenceList({
                     "rounded-lg px-3 py-1.5 text-sm font-medium",
                     page === pageNum
                       ? "bg-emerald-600 text-white"
-                      : "bg-slate-700 text-slate-300 hover:bg-slate-600",
+                      : "bg-surface-hover text-text-secondary hover:bg-surface-secondary",
                   )}
                 >
                   {pageNum}
@@ -236,9 +236,9 @@ export function EvidenceList({
               onClick={() => handlePageChange(page + 1)}
               disabled={page === totalPages}
               className={cn(
-                "rounded-lg bg-slate-700 px-3 py-1.5 text-sm font-medium",
+                "rounded-lg bg-surface-hover px-3 py-1.5 text-sm font-medium",
                 "disabled:cursor-not-allowed disabled:opacity-50",
-                page < totalPages && "hover:bg-slate-600",
+                page < totalPages && "hover:bg-surface-secondary",
               )}
             >
               Next

@@ -188,17 +188,17 @@ export function GraphSearch({
           placeholder="Search entities..."
           className={clsx(
             "w-full px-4 py-2 pl-10",
-            "bg-white dark:bg-slate-800",
-            "border border-slate-200 dark:border-slate-700",
+            "bg-surface",
+            "border border-border",
             "rounded-lg",
-            "text-sm text-slate-700 dark:text-slate-300",
+            "text-sm text-text-secondary",
             "placeholder-slate-400 dark:placeholder-slate-500",
             "focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent",
             "transition-all",
           )}
         />
         <svg
-          className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400"
+          className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-muted"
           viewBox="0 0 20 20"
           fill="currentColor"
         >
@@ -214,10 +214,10 @@ export function GraphSearch({
               setQuery("");
               inputRef.current?.focus();
             }}
-            className="absolute right-3 top-1/2 -translate-y-1/2 p-1 rounded hover:bg-slate-100 dark:hover:bg-slate-700"
+            className="absolute right-3 top-1/2 -translate-y-1/2 p-1 rounded hover:bg-surface-hover"
           >
             <svg
-              className="w-3 h-3 text-slate-400"
+              className="w-3 h-3 text-text-muted"
               viewBox="0 0 20 20"
               fill="currentColor"
             >
@@ -237,8 +237,8 @@ export function GraphSearch({
           ref={resultsRef}
           className={clsx(
             "absolute top-full left-0 right-0 mt-1 z-50",
-            "bg-white dark:bg-slate-800",
-            "border border-slate-200 dark:border-slate-700",
+            "bg-surface",
+            "border border-border",
             "rounded-lg shadow-lg",
             "max-h-80 overflow-y-auto",
           )}
@@ -249,9 +249,9 @@ export function GraphSearch({
               onClick={() => handleSelectResult(result)}
               className={clsx(
                 "w-full flex items-center gap-3 px-4 py-3 text-left",
-                "hover:bg-slate-50 dark:hover:bg-slate-700/50",
-                "border-b border-slate-100 dark:border-slate-700 last:border-0",
-                index === selectedIndex && "bg-slate-50 dark:bg-slate-700/50",
+                "hover:bg-surface-hover",
+                "border-b border-border last:border-0",
+                index === selectedIndex && "bg-surface-hover",
               )}
             >
               {/* Node type indicator */}
@@ -264,18 +264,18 @@ export function GraphSearch({
 
               {/* Content */}
               <div className="flex-1 min-w-0">
-                <p className="text-sm font-medium text-slate-700 dark:text-slate-300 truncate">
+                <p className="text-sm font-medium text-text-secondary truncate">
                   {result.matchType === "label"
                     ? highlightMatch(result.node.label, query)
                     : result.node.label}
                 </p>
-                <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+                <div className="flex items-center gap-2 text-xs text-text-muted">
                   <span className="capitalize">
                     {result.node.type.toLowerCase()}
                   </span>
                   {result.matchType === "alias" && (
                     <>
-                      <span className="text-slate-300 dark:text-slate-600">
+                      <span className="text-text-muted">
                         |
                       </span>
                       <span>
@@ -309,13 +309,13 @@ export function GraphSearch({
         <div
           className={clsx(
             "absolute top-full left-0 right-0 mt-1 z-50",
-            "bg-white dark:bg-slate-800",
-            "border border-slate-200 dark:border-slate-700",
+            "bg-surface",
+            "border border-border",
             "rounded-lg shadow-lg",
             "p-4 text-center",
           )}
         >
-          <p className="text-sm text-slate-500 dark:text-slate-400">
+          <p className="text-sm text-text-muted">
             No entities found matching "{query}"
           </p>
         </div>
@@ -323,15 +323,15 @@ export function GraphSearch({
 
       {/* Keyboard hint */}
       {isOpen && results.length > 0 && (
-        <div className="absolute -bottom-6 left-0 text-xs text-slate-400">
+        <div className="absolute -bottom-6 left-0 text-xs text-text-muted">
           <span className="inline-flex items-center gap-1">
-            <kbd className="px-1 py-0.5 bg-slate-100 dark:bg-slate-700 rounded text-xs">
+            <kbd className="px-1 py-0.5 bg-surface-hover rounded text-xs">
               Enter
             </kbd>
             select
           </span>
           <span className="inline-flex items-center gap-1 ml-2">
-            <kbd className="px-1 py-0.5 bg-slate-100 dark:bg-slate-700 rounded text-xs">
+            <kbd className="px-1 py-0.5 bg-surface-hover rounded text-xs">
               Esc
             </kbd>
             close

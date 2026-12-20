@@ -47,8 +47,8 @@ export function EdgeDetailPanel({
     <div
       className={clsx(
         "flex flex-col",
-        "bg-white dark:bg-slate-800",
-        "border border-slate-200 dark:border-slate-700",
+        "bg-surface",
+        "border border-border",
         "rounded-lg shadow-lg",
         "w-80 max-h-[calc(100vh-120px)]",
         "overflow-hidden",
@@ -57,20 +57,20 @@ export function EdgeDetailPanel({
     >
       {/* Header */}
       <div
-        className="flex items-center justify-between p-4 border-b border-slate-200 dark:border-slate-700"
+        className="flex items-center justify-between p-4 border-b border-border"
         style={{ borderTopColor: edgeColor, borderTopWidth: 4 }}
       >
         <div>
-          <h3 className="font-semibold text-slate-900 dark:text-white">
+          <h3 className="font-semibold text-text-primary">
             {formatEdgeLabel(edge.type)}
           </h3>
-          <p className="text-xs text-slate-500 dark:text-slate-400">
+          <p className="text-xs text-text-muted">
             Relationship
           </p>
         </div>
         <button
           onClick={onClose}
-          className="p-1 rounded hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-500"
+          className="p-1 rounded hover:bg-surface-hover text-text-muted"
           aria-label="Close panel"
         >
           <svg className="w-5 h-5" viewBox="0 0 20 20" fill="currentColor">
@@ -94,12 +94,12 @@ export function EdgeDetailPanel({
       {!isLoading && (
         <div className="flex-1 overflow-y-auto">
           {/* Connection Visualization */}
-          <div className="p-4 border-b border-slate-200 dark:border-slate-700">
+          <div className="p-4 border-b border-border">
             <div className="flex items-center justify-between gap-2">
               {/* Source node */}
               <button
                 onClick={() => onNavigateToNode?.(source.id)}
-                className="flex-1 p-3 rounded-lg bg-slate-50 dark:bg-slate-700/50 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors text-center"
+                className="flex-1 p-3 rounded-lg bg-surface-secondary hover:bg-surface-hover transition-colors text-center"
               >
                 <div
                   className="w-8 h-8 mx-auto mb-2 rounded-full flex items-center justify-center text-white"
@@ -107,10 +107,10 @@ export function EdgeDetailPanel({
                 >
                   {getNodeIcon(source.type)}
                 </div>
-                <p className="text-xs font-medium text-slate-700 dark:text-slate-300 truncate">
+                <p className="text-xs font-medium text-text-secondary truncate">
                   {source.label}
                 </p>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
+                <p className="text-xs text-text-muted">
                   {source.type.toLowerCase()}
                 </p>
               </button>
@@ -118,7 +118,7 @@ export function EdgeDetailPanel({
               {/* Arrow */}
               <div className="flex flex-col items-center px-2">
                 <svg
-                  className="w-6 h-6 text-slate-400"
+                  className="w-6 h-6 text-text-muted"
                   viewBox="0 0 24 24"
                   fill="none"
                 >
@@ -144,7 +144,7 @@ export function EdgeDetailPanel({
               {/* Target node */}
               <button
                 onClick={() => onNavigateToNode?.(target.id)}
-                className="flex-1 p-3 rounded-lg bg-slate-50 dark:bg-slate-700/50 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors text-center"
+                className="flex-1 p-3 rounded-lg bg-surface-secondary hover:bg-surface-hover transition-colors text-center"
               >
                 <div
                   className="w-8 h-8 mx-auto mb-2 rounded-full flex items-center justify-center text-white"
@@ -152,10 +152,10 @@ export function EdgeDetailPanel({
                 >
                   {getNodeIcon(target.type)}
                 </div>
-                <p className="text-xs font-medium text-slate-700 dark:text-slate-300 truncate">
+                <p className="text-xs font-medium text-text-secondary truncate">
                   {target.label}
                 </p>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
+                <p className="text-xs text-text-muted">
                   {target.type.toLowerCase()}
                 </p>
               </button>
@@ -163,9 +163,9 @@ export function EdgeDetailPanel({
           </div>
 
           {/* Confidence & Verification */}
-          <div className="p-4 border-b border-slate-200 dark:border-slate-700">
+          <div className="p-4 border-b border-border">
             <div className="flex items-center justify-between mb-2">
-              <span className="text-sm text-slate-600 dark:text-slate-400">
+              <span className="text-sm text-text-muted">
                 Confidence
               </span>
               <span
@@ -181,7 +181,7 @@ export function EdgeDetailPanel({
                 {confidencePercent}%
               </span>
             </div>
-            <div className="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-2">
+            <div className="w-full bg-surface-hover rounded-full h-2">
               <div
                 className={clsx(
                   "h-2 rounded-full transition-all",
@@ -199,8 +199,8 @@ export function EdgeDetailPanel({
                 className={clsx(
                   "inline-flex items-center gap-1 px-2 py-1 rounded text-xs font-medium",
                   edge.isVerified
-                    ? "bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400"
-                    : "bg-slate-100 text-slate-600 dark:bg-slate-700 dark:text-slate-400",
+                    ? "bg-green-900/30 text-green-400"
+                    : "bg-surface-hover text-text-muted",
                 )}
               >
                 {edge.isVerified ? (
@@ -226,10 +226,10 @@ export function EdgeDetailPanel({
                 className={clsx(
                   "px-2 py-1 rounded text-xs font-medium",
                   edge.lineStyle === "solid"
-                    ? "bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400"
+                    ? "bg-blue-900/30 text-blue-400"
                     : edge.lineStyle === "dashed"
-                      ? "bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400"
-                      : "bg-slate-100 text-slate-600 dark:bg-slate-700 dark:text-slate-400",
+                      ? "bg-amber-900/30 text-amber-400"
+                      : "bg-surface-hover text-text-muted",
                 )}
               >
                 {edge.lineStyle === "solid"
@@ -243,27 +243,27 @@ export function EdgeDetailPanel({
 
           {/* Attributes */}
           {edge.data.attributes && (
-            <div className="p-4 border-b border-slate-200 dark:border-slate-700">
-              <h4 className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase mb-3">
+            <div className="p-4 border-b border-border">
+              <h4 className="text-xs font-semibold text-text-muted uppercase mb-3">
                 Attributes
               </h4>
               <div className="space-y-2">
                 {edge.data.attributes.role && (
                   <div className="flex justify-between text-sm">
-                    <span className="text-slate-500 dark:text-slate-400">
+                    <span className="text-text-muted">
                       Role
                     </span>
-                    <span className="text-slate-700 dark:text-slate-300">
+                    <span className="text-text-secondary">
                       {edge.data.attributes.role}
                     </span>
                   </div>
                 )}
                 {edge.data.attributes.startDate && (
                   <div className="flex justify-between text-sm">
-                    <span className="text-slate-500 dark:text-slate-400">
+                    <span className="text-text-muted">
                       Start Date
                     </span>
-                    <span className="text-slate-700 dark:text-slate-300">
+                    <span className="text-text-secondary">
                       {format(
                         new Date(edge.data.attributes.startDate),
                         "MMM d, yyyy",
@@ -273,10 +273,10 @@ export function EdgeDetailPanel({
                 )}
                 {edge.data.attributes.endDate && (
                   <div className="flex justify-between text-sm">
-                    <span className="text-slate-500 dark:text-slate-400">
+                    <span className="text-text-muted">
                       End Date
                     </span>
-                    <span className="text-slate-700 dark:text-slate-300">
+                    <span className="text-text-secondary">
                       {format(
                         new Date(edge.data.attributes.endDate),
                         "MMM d, yyyy",
@@ -286,10 +286,10 @@ export function EdgeDetailPanel({
                 )}
                 {edge.data.attributes.description && (
                   <div>
-                    <span className="text-slate-500 dark:text-slate-400 text-sm">
+                    <span className="text-text-muted text-sm">
                       Description
                     </span>
-                    <p className="text-sm text-slate-700 dark:text-slate-300 mt-1">
+                    <p className="text-sm text-text-secondary mt-1">
                       {edge.data.attributes.description}
                     </p>
                   </div>
@@ -300,11 +300,11 @@ export function EdgeDetailPanel({
 
           {/* Notes */}
           {edge.data.notes && (
-            <div className="p-4 border-b border-slate-200 dark:border-slate-700">
-              <h4 className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase mb-2">
+            <div className="p-4 border-b border-border">
+              <h4 className="text-xs font-semibold text-text-muted uppercase mb-2">
                 Notes
               </h4>
-              <p className="text-sm text-slate-700 dark:text-slate-300 whitespace-pre-wrap">
+              <p className="text-sm text-text-secondary whitespace-pre-wrap">
                 {edge.data.notes}
               </p>
             </div>
@@ -313,18 +313,18 @@ export function EdgeDetailPanel({
           {/* Supporting Evidence */}
           {edge.data.sourceEvidenceIds &&
             edge.data.sourceEvidenceIds.length > 0 && (
-              <div className="p-4 border-b border-slate-200 dark:border-slate-700">
-                <h4 className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase mb-2">
+              <div className="p-4 border-b border-border">
+                <h4 className="text-xs font-semibold text-text-muted uppercase mb-2">
                   Supporting Evidence
                 </h4>
                 <div className="space-y-1">
                   {edge.data.sourceEvidenceIds.map((evidenceId) => (
                     <div
                       key={evidenceId}
-                      className="flex items-center gap-2 p-2 rounded bg-slate-50 dark:bg-slate-700/50 text-xs"
+                      className="flex items-center gap-2 p-2 rounded bg-surface-secondary text-xs"
                     >
                       <svg
-                        className="w-4 h-4 text-slate-400"
+                        className="w-4 h-4 text-text-muted"
                         viewBox="0 0 20 20"
                         fill="currentColor"
                       >
@@ -334,7 +334,7 @@ export function EdgeDetailPanel({
                           clipRule="evenodd"
                         />
                       </svg>
-                      <span className="text-slate-700 dark:text-slate-300 truncate">
+                      <span className="text-text-secondary truncate">
                         {evidenceId.slice(0, 8)}...
                       </span>
                     </div>
@@ -344,21 +344,21 @@ export function EdgeDetailPanel({
             )}
 
           {/* Metadata */}
-          <div className="p-4 bg-slate-50 dark:bg-slate-900/50">
+          <div className="p-4 bg-background/50">
             <div className="grid grid-cols-2 gap-2 text-xs">
               <div>
-                <span className="text-slate-500 dark:text-slate-400">
+                <span className="text-text-muted">
                   Created
                 </span>
-                <p className="text-slate-700 dark:text-slate-300">
+                <p className="text-text-secondary">
                   {format(new Date(edge.data.createdAt), "MMM d, yyyy")}
                 </p>
               </div>
               <div>
-                <span className="text-slate-500 dark:text-slate-400">
+                <span className="text-text-muted">
                   Updated
                 </span>
-                <p className="text-slate-700 dark:text-slate-300">
+                <p className="text-text-secondary">
                   {format(new Date(edge.data.updatedAt), "MMM d, yyyy")}
                 </p>
               </div>
@@ -368,13 +368,13 @@ export function EdgeDetailPanel({
       )}
 
       {/* Actions */}
-      <div className="p-3 border-t border-slate-200 dark:border-slate-700 flex gap-2">
+      <div className="p-3 border-t border-border flex gap-2">
         <button
           className={clsx(
             "flex-1 px-3 py-2 rounded",
-            "bg-slate-100 dark:bg-slate-700",
-            "hover:bg-slate-200 dark:hover:bg-slate-600",
-            "text-slate-700 dark:text-slate-300",
+            "bg-surface-hover",
+            "hover:bg-surface-secondary",
+            "text-text-secondary",
             "text-sm font-medium",
             "transition-colors",
           )}

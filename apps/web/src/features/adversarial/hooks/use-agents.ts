@@ -117,7 +117,7 @@ export function useAgents(options: UseAgentsOptions = {}): UseAgentsResult {
       eventSourceRef.current.close();
     }
 
-    const baseUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:51000";
+    const baseUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:47231";
     const url = caseId
       ? `${baseUrl}/api/agents/status?caseId=${caseId}`
       : `${baseUrl}/api/agents/status`;

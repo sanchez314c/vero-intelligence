@@ -51,7 +51,7 @@ export { DialogueEngine } from "./engines/dialogue.engine";
 
 // DTOs - Request
 export {
-  // Schemas
+  AdversarialMode,
   AdversarialModeSchema,
   CitationSchema,
   DialogueMessageSchema,
@@ -60,8 +60,6 @@ export {
   ContinueDialogueRequestSchema,
   RequestAssessmentSchema,
   ModeSpecificChallengeRequestSchema,
-  // Types
-  type AdversarialMode,
   type Citation,
   type DialogueMessage,
   type ReasoningStep,
@@ -69,7 +67,6 @@ export {
   type ContinueDialogueRequest,
   type RequestAssessment,
   type ModeSpecificChallengeRequest,
-  // Validators
   validateInitiateChallengeRequest,
   validateContinueDialogueRequest,
   validateRequestAssessment,
@@ -79,7 +76,7 @@ export {
 
 // DTOs - Response
 export {
-  // Schemas
+  DialogueSessionState,
   DialogueSessionStateSchema,
   ConfidenceTrackingSchema,
   ArgumentWeaknessSchema,
@@ -92,8 +89,6 @@ export {
   ModeSpecificResponseSchema,
   SessionSummarySchema,
   ListSessionsResponseSchema,
-  // Types
-  type DialogueSessionState,
   type ConfidenceTracking,
   type ArgumentWeakness,
   type ArgumentStrength,
@@ -162,17 +157,3 @@ export {
   generateRecommendations,
 } from "./modes/assessment.mode";
 
-// Constants
-export const AdversarialMode = {
-  STEELMAN: "STEELMAN",
-  DEVIL_ADVOCATE: "DEVIL_ADVOCATE",
-  SOCRATIC: "SOCRATIC",
-  ASSESSMENT: "ASSESSMENT",
-} as const;
-
-export const DialogueSessionState = {
-  ACTIVE: "ACTIVE",
-  PAUSED: "PAUSED",
-  COMPLETED: "COMPLETED",
-  ABANDONED: "ABANDONED",
-} as const;

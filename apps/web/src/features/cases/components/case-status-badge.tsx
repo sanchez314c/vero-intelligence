@@ -29,9 +29,9 @@ const statusConfig: Record<
 > = {
   DRAFT: {
     label: "Draft",
-    bgClass: "bg-slate-800",
-    textClass: "text-slate-300",
-    borderClass: "border-slate-600",
+    bgClass: "bg-surface",
+    textClass: "text-text-secondary",
+    borderClass: "border-border",
     icon: FileEdit,
   },
   ACTIVE: {
@@ -114,9 +114,9 @@ const priorityConfig: Record<
 > = {
   LOW: {
     label: "Low",
-    bgClass: "bg-slate-800",
-    textClass: "text-slate-400",
-    borderClass: "border-slate-600",
+    bgClass: "bg-surface",
+    textClass: "text-text-muted",
+    borderClass: "border-border",
   },
   MEDIUM: {
     label: "Medium",
