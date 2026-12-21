@@ -70,3 +70,10 @@ release-builds/
 !.env.example
 .venv/
 venv/
+
+# Local archives, state, and secrets
+.env.*.local
+*.db-wal
+*.db-shm
+*.sqlite3-journal
+*.tsbuildinfo
